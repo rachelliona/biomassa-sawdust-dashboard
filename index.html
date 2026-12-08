@@ -9,45 +9,45 @@
 <style>
 #dash-root { --dash-gutter: 0; }
 @import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css");
-:root { --bg:#eef6f1; --card:#ffffff; --ink:#0f2a1e; --ink2:#3f5a4c; --mute:#6b8577; --line:#d5e6dc; --em:#059669; --em2:#047857; --mint:#a7f3d0; --slate:#c3d0c9; --or:#ea580c; }
+:root { --bg:#f7f1e6; --card:#fffdf8; --ink:#2b1d12; --ink2:#5c4632; --mute:#8a7258; --line:#e6d8c0; --bark:#5b3a1e; --moss:#4d7c3a; --leaf:#8fbc5a; --sawdust:#d9b98a; --amber:#b45309; }
 .bm { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background: var(--bg); padding: 0 0 56px; font-feature-settings: "cv11","ss03"; font-variant-numeric: tabular-nums; line-height: 1.5; }
 .bm * { box-sizing: border-box; }
-.bm-hero { background: linear-gradient(120deg, #064e3b 0%, #047857 55%, #10b981 130%); color:#ecfdf5; padding: 34px 32px 92px; position: relative; overflow: hidden; }
-.bm-hero::after { content:""; position:absolute; right:-80px; top:-80px; width:340px; height:340px; border-radius:50%; background: radial-gradient(circle, rgba(167,243,208,.35), transparent 70%); }
+.bm-hero { background: repeating-linear-gradient(96deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px), linear-gradient(118deg, #2b1d12 0%, #5b3a1e 52%, #4d7c3a 120%); color:#fbf3e4; padding: 34px 32px 92px; position: relative; overflow: hidden; }
+.bm-hero::after { content:""; position:absolute; right:-80px; top:-80px; width:340px; height:340px; border-radius:50%; background: radial-gradient(circle, rgba(143,188,90,.4), transparent 70%); }
 .bm-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-.bm-kicker { display:inline-flex; gap:8px; align-items:center; font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; margin:0 0 14px; }
+.bm-kicker { display:inline-flex; gap:8px; align-items:center; font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; background: rgba(217,185,138,.18); border:1px solid rgba(217,185,138,.45); color:#f3dcb4; padding:5px 11px; border-radius:999px; margin:0 0 14px; }
 .bm h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; font-weight: 700; letter-spacing: -.02em; }
-.bm .lede { font-size: 16px; max-width: 760px; margin: 0; color:#d1fae5; }
+.bm .lede { font-size: 16px; max-width: 760px; margin: 0; color:#ecdcc0; }
 .bm-body { max-width: 1180px; margin: -62px auto 0; padding: 0 24px; position: relative; z-index: 2; }
 .bm .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
-.bm .kpi { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15,42,30,.06), 0 14px 30px -18px rgba(6,78,59,.45); border: 1px solid var(--line); }
+.bm .kpi { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(43,29,18,.06), 0 14px 30px -18px rgba(91,58,30,.5); border: 1px solid var(--line); }
 .bm .kpi .k { font-size: 12px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing:.08em; }
 .bm .kpi .v { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin-top: 6px; }
 .bm .kpi .n { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
-.bm .kpi.hi { background: linear-gradient(135deg, #059669, #047857); color:#ecfdf5; border-color: transparent; }
-.bm .kpi.hi .k, .bm .kpi.hi .n { color: #a7f3d0; }
+.bm .kpi.hi { background: linear-gradient(135deg, #4d7c3a, #3b5f2b); color:#f4fbea; border-color: transparent; }
+.bm .kpi.hi .k, .bm .kpi.hi .n { color: #d6ebb8; }
 .bm .kpi.hi .v { color:#fff; }
 .bm .bar { height: 8px; background: rgba(255,255,255,.22); border-radius: 999px; overflow: hidden; margin-top: 12px; }
 .bm .bar i { display:block; height:100%; width:0; background:#fff; border-radius: 999px; transition: width .6s ease; }
-.bm .panel { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; margin-top: 18px; box-shadow: 0 1px 2px rgba(15,42,30,.05); }
+.bm .panel { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; margin-top: 18px; box-shadow: 0 1px 2px rgba(43,29,18,.05); }
 .bm .panel-h { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom: 4px; }
 .bm h2 { font-size: 17px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
 .bm .sub { font-size: 13px; color: var(--mute); margin: 2px 0 12px; }
 .bm .chart { width:100%; min-height: 280px; }
 .bm .row { display:flex; align-items:center; gap:10px; margin: 6px 0 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); }
-.bm select { font: inherit; font-size:13px; padding: 7px 12px; border:1px solid var(--line); background:#f7fbf9; color:var(--ink); border-radius: 10px; }
+.bm select { font: inherit; font-size:13px; padding: 7px 12px; border:1px solid var(--line); background:#fbf6ec; color:var(--ink); border-radius: 10px; }
 .bm .legend { font-size: 12.5px; color: var(--ink2); display:flex; gap:16px; flex-wrap: wrap; margin-bottom: 4px; }
 .bm .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:0; }
 .bm .tablewrap { overflow-x: auto; border:1px solid var(--line); border-radius: 12px; }
 .bm table { width:100%; border-collapse: separate; border-spacing:0; font-size: 13px; }
-.bm th, .bm td { text-align:left; padding: 10px 14px; border-bottom: 1px solid #e6f0ea; vertical-align: top; }
+.bm th, .bm td { text-align:left; padding: 10px 14px; border-bottom: 1px solid #efe4d2; vertical-align: top; }
 .bm tbody tr:last-child td { border-bottom: 0; }
-.bm tbody tr:hover td { background: #f3faf6; }
-.bm th { background: #f1f8f4; font-size: 11.5px; text-transform: uppercase; letter-spacing:.06em; color: var(--mute); font-weight: 650; position: sticky; top: 0; }
+.bm tbody tr:hover td { background: #f8efdf; }
+.bm th { background: #f3e9d6; font-size: 11.5px; text-transform: uppercase; letter-spacing:.06em; color: var(--mute); font-weight: 650; position: sticky; top: 0; }
 .bm td.num, .bm th.num { text-align:right; white-space: nowrap; }
 .bm .steps { counter-reset: s; list-style:none; padding:0; margin: 4px 0 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px; }
-.bm .steps li { counter-increment: s; background:#f7fbf9; border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 16px; font-size: 13.5px; color: var(--ink2); }
-.bm .steps li::before { content: counter(s, decimal-leading-zero); display:block; font-size: 13px; font-weight:700; color: var(--em); margin-bottom:6px; }
+.bm .steps li { counter-increment: s; background:#fbf6ec; border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 16px; font-size: 13.5px; color: var(--ink2); }
+.bm .steps li::before { content: counter(s, decimal-leading-zero); display:block; font-size: 13px; font-weight:700; color: var(--moss); margin-bottom:6px; }
 .bm .foot { font-size: 12px; color: var(--mute); margin-top: 14px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -70,7 +70,7 @@
   <section class="panel">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
-    <div class="legend"><span><span class="sw" style="background:#c3d0c9"></span>Target</span><span><span class="sw" style="background:#059669"></span>Realisasi</span></div>
+    <div class="legend"><span><span class="sw" style="background:#d9b98a"></span>Target</span><span><span class="sw" style="background:#4d7c3a"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section>
 
@@ -85,9 +85,9 @@
         <option selected>Juli 2026</option><option>Agustus 2026</option><option>September 2026</option>
       </select>
     </div>
-    <div class="legend"><span><span class="sw" style="background:#c3d0c9"></span>Target harian</span><span><span class="sw" style="background:#059669"></span>Realisasi harian</span></div>
+    <div class="legend"><span><span class="sw" style="background:#d9b98a"></span>Target harian</span><span><span class="sw" style="background:#4d7c3a"></span>Realisasi harian</span></div>
     <div class="chart" data-draw="harian-chart" data-source="harian" role="img" aria-label="Grafik batang target dan realisasi harian"></div>
-    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:#ea580c"></span>Realisasi kumulatif</span><span><span class="sw" style="background:#c3d0c9"></span>Target kumulatif</span></div>
+    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:#b45309"></span>Realisasi kumulatif</span><span><span class="sw" style="background:#d9b98a"></span>Target kumulatif</span></div>
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section>
 
@@ -186,10 +186,10 @@ const BM = {
   nf: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }),
   nf1: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }),
   pct: new Intl.NumberFormat('id-ID', { style: 'percent', maximumFractionDigits: 1 }),
-  col: () => (dash.colors && dash.colors.length >= 2 ? dash.colors : ['#059669', '#ea580c']),
-  tgt: '#c3d0c9',
-  real: '#059669',
-  cum: '#ea580c',
+  col: () => (dash.colors && dash.colors.length >= 2 ? dash.colors : ['#4d7c3a', '#b45309']),
+  tgt: '#d9b98a',
+  real: '#4d7c3a',
+  cum: '#b45309',
   parse: d3.timeParse('%Y-%m-%d')
 };
 const bmNum = (v) => Number(v) || 0;
