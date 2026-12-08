@@ -8,57 +8,73 @@
 <title>Dashboard Biomassa Sawdust PLTU Suralaya 8</title>
 <style>
 #dash-root { --dash-gutter: 0; }
-.bm { background:#f3eee3; color:#1d2a21; font-family: "Iowan Old Style", Georgia, "Times New Roman", serif; padding: 36px 28px 56px; max-width: 1180px; margin: 0 auto; line-height: 1.5; }
-.bm-kicker { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color:#8a5a1c; margin:0 0 6px; }
-.bm h1 { font-size: 40px; line-height: 1.1; margin: 0 0 10px; font-weight: 400; letter-spacing: -.01em; }
-.bm .lede { font-size: 18px; max-width: 760px; margin: 0 0 28px; color:#3b4a3f; }
-.bm section { border-top: 1px solid #cfc5ae; padding: 26px 0 8px; margin-top: 26px; }
-.bm h2 { font-size: 26px; font-weight: 400; margin: 0 0 4px; }
-.bm .sub { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; color:#5f6b61; margin: 0 0 16px; }
-.bm .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 14px; margin: 8px 0 6px; }
-.bm .kpi { background:#fbf8f1; border:1px solid #d9cfb8; border-radius: 4px; padding: 16px 18px; }
-.bm .kpi .k { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing:.1em; color:#6b6d5f; }
-.bm .kpi .v { font-size: 34px; color:#2c4a38; font-variant-numeric: tabular-nums; margin-top: 4px; }
-.bm .kpi .n { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; color:#6b6d5f; margin-top: 2px; }
-.bm .chart { width:100%; min-height: 300px; }
-.bm .row { display:flex; align-items:center; gap:14px; margin: 10px 0 14px; flex-wrap: wrap; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
-.bm select { font: inherit; padding: 6px 10px; border:1px solid #bfb49a; background:#fbf8f1; color:#1d2a21; border-radius: 3px; }
-.bm .legend { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; color:#5f6b61; display:flex; gap:16px; flex-wrap: wrap; }
-.bm .sw { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
-.bm .tablewrap { overflow-x: auto; background:#fbf8f1; border:1px solid #d9cfb8; border-radius:4px; }
-.bm table { width:100%; border-collapse: collapse; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
-.bm th, .bm td { text-align:left; padding: 9px 11px; border-bottom: 1px solid #e6dfcd; vertical-align: top; }
-.bm th { background:#ece5d3; font-weight: 600; color:#3b4a3f; position: sticky; top: 0; }
-.bm td.num, .bm th.num { text-align:right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.bm .steps { counter-reset: s; list-style:none; padding:0; margin: 8px 0 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:12px; }
-.bm .steps li { counter-increment: s; background:#fbf8f1; border:1px solid #d9cfb8; border-radius:4px; padding:14px 16px; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
-.bm .steps li::before { content: counter(s, decimal-leading-zero); display:block; font-family: Georgia, serif; font-size: 22px; color:#b5532e; margin-bottom:4px; }
-.bm .note { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; color:#6b6d5f; margin-top: 10px; }
-.bm .dash-skeleton { min-height: 40px; }
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css");
+:root { --bg:#eef6f1; --card:#ffffff; --ink:#0f2a1e; --ink2:#3f5a4c; --mute:#6b8577; --line:#d5e6dc; --em:#059669; --em2:#047857; --mint:#a7f3d0; --slate:#c3d0c9; --or:#ea580c; }
+.bm { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background: var(--bg); padding: 0 0 56px; font-feature-settings: "cv11","ss03"; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.bm * { box-sizing: border-box; }
+.bm-hero { background: linear-gradient(120deg, #064e3b 0%, #047857 55%, #10b981 130%); color:#ecfdf5; padding: 34px 32px 92px; position: relative; overflow: hidden; }
+.bm-hero::after { content:""; position:absolute; right:-80px; top:-80px; width:340px; height:340px; border-radius:50%; background: radial-gradient(circle, rgba(167,243,208,.35), transparent 70%); }
+.bm-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.bm-kicker { display:inline-flex; gap:8px; align-items:center; font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; margin:0 0 14px; }
+.bm h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; font-weight: 700; letter-spacing: -.02em; }
+.bm .lede { font-size: 16px; max-width: 760px; margin: 0; color:#d1fae5; }
+.bm-body { max-width: 1180px; margin: -62px auto 0; padding: 0 24px; position: relative; z-index: 2; }
+.bm .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+.bm .kpi { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(15,42,30,.06), 0 14px 30px -18px rgba(6,78,59,.45); border: 1px solid var(--line); }
+.bm .kpi .k { font-size: 12px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing:.08em; }
+.bm .kpi .v { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin-top: 6px; }
+.bm .kpi .n { font-size: 12.5px; color: var(--mute); margin-top: 2px; }
+.bm .kpi.hi { background: linear-gradient(135deg, #059669, #047857); color:#ecfdf5; border-color: transparent; }
+.bm .kpi.hi .k, .bm .kpi.hi .n { color: #a7f3d0; }
+.bm .kpi.hi .v { color:#fff; }
+.bm .bar { height: 8px; background: rgba(255,255,255,.22); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+.bm .bar i { display:block; height:100%; width:0; background:#fff; border-radius: 999px; transition: width .6s ease; }
+.bm .panel { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 22px 24px 18px; margin-top: 18px; box-shadow: 0 1px 2px rgba(15,42,30,.05); }
+.bm .panel-h { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom: 4px; }
+.bm h2 { font-size: 17px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
+.bm .sub { font-size: 13px; color: var(--mute); margin: 2px 0 12px; }
+.bm .chart { width:100%; min-height: 280px; }
+.bm .row { display:flex; align-items:center; gap:10px; margin: 6px 0 10px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); }
+.bm select { font: inherit; font-size:13px; padding: 7px 12px; border:1px solid var(--line); background:#f7fbf9; color:var(--ink); border-radius: 10px; }
+.bm .legend { font-size: 12.5px; color: var(--ink2); display:flex; gap:16px; flex-wrap: wrap; margin-bottom: 4px; }
+.bm .sw { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:0; }
+.bm .tablewrap { overflow-x: auto; border:1px solid var(--line); border-radius: 12px; }
+.bm table { width:100%; border-collapse: separate; border-spacing:0; font-size: 13px; }
+.bm th, .bm td { text-align:left; padding: 10px 14px; border-bottom: 1px solid #e6f0ea; vertical-align: top; }
+.bm tbody tr:last-child td { border-bottom: 0; }
+.bm tbody tr:hover td { background: #f3faf6; }
+.bm th { background: #f1f8f4; font-size: 11.5px; text-transform: uppercase; letter-spacing:.06em; color: var(--mute); font-weight: 650; position: sticky; top: 0; }
+.bm td.num, .bm th.num { text-align:right; white-space: nowrap; }
+.bm .steps { counter-reset: s; list-style:none; padding:0; margin: 4px 0 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px; }
+.bm .steps li { counter-increment: s; background:#f7fbf9; border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 16px; font-size: 13.5px; color: var(--ink2); }
+.bm .steps li::before { content: counter(s, decimal-leading-zero); display:block; font-size: 13px; font-weight:700; color: var(--em); margin-bottom:6px; }
+.bm .foot { font-size: 12px; color: var(--mute); margin-top: 14px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 </head>
 <body>
 <div class="bm">
-  <p class="bm-kicker">Pengendalian Operasi · Biomassa Sawdust</p>
+<header class="bm-hero"><div class="bm-wrap">
+  <span class="bm-kicker">● Biomassa Sawdust · Pengendalian Operasi</span>
   <h1>PLTU Suralaya 8: pasokan sawdust</h1>
   <p class="lede" data-draw="lede">Memuat angka…</p>
-
+</div></header>
+<div class="bm-body">
   <div class="kpis">
     <div class="kpi"><div class="k">Target</div><div class="v"><span data-draw="kTarget" data-source="tot" data-field="value" data-where="metric=target">—</span></div><div class="n">Sep 2025 – Sep 2026, kg</div></div>
     <div class="kpi"><div class="k">Realisasi diterima</div><div class="v"><span data-draw="kReal" data-source="tot" data-field="value" data-where="metric=realisasi">—</span></div><div class="n">Accepted by PLTU, kg</div></div>
-    <div class="kpi"><div class="k">Capaian</div><div class="v"><span data-draw="kPct" data-source="tot" data-field="value" data-where="metric=pct">—</span></div><div class="n">Realisasi ÷ target</div></div>
+    <div class="kpi hi"><div class="k">Capaian</div><div class="v"><span data-draw="kPct" data-source="tot" data-field="value" data-where="metric=pct">—</span></div><div class="n">Realisasi ÷ target</div><div class="bar"><i data-draw="barFill"></i></div></div>
     <div class="kpi"><div class="k">Truk tercatat</div><div class="v"><span data-draw="kTruk" data-source="tot" data-field="value" data-where="metric=truk">—</span></div><div class="n">Jumlah truk aktual</div></div>
   </div>
 
-  <section>
+  <section class="panel">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
-    <div class="legend"><span><span class="sw" style="background:#cbbd9f"></span>Target</span><span><span class="sw" style="background:#2f5d46"></span>Realisasi</span></div>
+    <div class="legend"><span><span class="sw" style="background:#c3d0c9"></span>Target</span><span><span class="sw" style="background:#059669"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section>
 
-  <section>
+  <section class="panel">
     <h2>Harian</h2>
     <p class="sub">Pilih bulan untuk melihat target dan realisasi per hari, serta kumulatifnya.</p>
     <div class="row">
@@ -69,19 +85,19 @@
         <option selected>Juli 2026</option><option>Agustus 2026</option><option>September 2026</option>
       </select>
     </div>
-    <div class="legend"><span><span class="sw" style="background:#cbbd9f"></span>Target harian</span><span><span class="sw" style="background:#2f5d46"></span>Realisasi harian</span></div>
+    <div class="legend"><span><span class="sw" style="background:#c3d0c9"></span>Target harian</span><span><span class="sw" style="background:#059669"></span>Realisasi harian</span></div>
     <div class="chart" data-draw="harian-chart" data-source="harian" role="img" aria-label="Grafik batang target dan realisasi harian"></div>
-    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:#c98a2b"></span>Realisasi kumulatif</span><span><span class="sw" style="background:#cbbd9f"></span>Target kumulatif</span></div>
+    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:#ea580c"></span>Realisasi kumulatif</span><span><span class="sw" style="background:#c3d0c9"></span>Target kumulatif</span></div>
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section>
 
-  <section>
+  <section class="panel">
     <h2>Mitra dan volume</h2>
     <p class="sub">Volume per mitra dari daftar PJ pengadaan (ton).</p>
     <div class="chart" data-draw="mitra-chart" data-source="pjmitra" role="img" aria-label="Diagram batang volume pengadaan per mitra"></div>
   </section>
 
-  <section>
+  <section class="panel">
     <h2>Daftar pengadaan</h2>
     <p class="sub">Monitoring pengadaan mitra. Biomassa dibuat berkesinambungan: setiap mitra baru masuk ke daftar pengadaan.</p>
     <div class="tablewrap">
@@ -100,7 +116,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="panel">
     <h2>Daftar PJ</h2>
     <p class="sub">Perjanjian jual beli per mitra, lengkap dengan volume dan kalori.</p>
     <div class="tablewrap">
@@ -117,7 +133,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="panel">
     <h2>Alur pelaporan</h2>
     <p class="sub">Dari mitra sampai arsip.</p>
     <ol class="steps">
@@ -128,6 +144,8 @@
       <li>Hardcopy dikirim ke kantor, lalu hasil scan dimasukkan ke sistem.</li>
     </ol>
   </section>
+  <p class="foot">Data dari Google Sheet monitoring biomassa. Angka sudah termasuk truk yang diterima PLTU.</p>
+</div>
 </div>
 
 <script src="shim.js"></script>
@@ -168,10 +186,10 @@ const BM = {
   nf: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }),
   nf1: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }),
   pct: new Intl.NumberFormat('id-ID', { style: 'percent', maximumFractionDigits: 1 }),
-  col: () => (dash.colors && dash.colors.length >= 2 ? dash.colors : ['#2f5d46', '#c98a2b']),
-  tgt: '#cbbd9f',
-  real: '#2f5d46',
-  cum: '#c98a2b',
+  col: () => (dash.colors && dash.colors.length >= 2 ? dash.colors : ['#059669', '#ea580c']),
+  tgt: '#c3d0c9',
+  real: '#059669',
+  cum: '#ea580c',
   parse: d3.timeParse('%Y-%m-%d')
 };
 const bmNum = (v) => Number(v) || 0;
@@ -183,6 +201,8 @@ dash.draw('lede', (el) => {
   const get = (m) => (t.data.find((r) => r.metric === m) || {}).value || 0;
   el.textContent = 'Sejak September 2025, realisasi tercatat ' + BM.nf.format(get('realisasi')) + ' kg dari target ' + BM.nf.format(get('target')) + ' kg. Capaian ' + BM.pct.format(get('pct')) + '.';
 });
+
+dash.draw('barFill', (el) => { const r = dash.data('tot'); const p = r.status === 'ok' ? Math.min(1, (r.data.find((x) => x.metric === 'pct') || {}).value || 0) : 0; el.style.width = (p * 100).toFixed(1) + '%'; });
 
 dash.draw('kTarget', (el) => { const r = dash.data('tot'); el.textContent = r.status === 'ok' ? BM.nf.format((r.data.find((x) => x.metric === 'target') || {}).value || 0) : '—'; });
 dash.draw('kReal', (el) => { const r = dash.data('tot'); el.textContent = r.status === 'ok' ? BM.nf.format((r.data.find((x) => x.metric === 'realisasi') || {}).value || 0) : '—'; });
