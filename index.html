@@ -48,12 +48,30 @@
 .bm .steps { counter-reset: s; list-style:none; padding:0; margin: 4px 0 0; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap:12px; }
 .bm .steps li { counter-increment: s; background:#fbf6ec; border:1px solid var(--line); border-radius:12px; padding:14px 16px 14px 16px; font-size: 13.5px; color: var(--ink2); }
 .bm .steps li::before { content: counter(s, decimal-leading-zero); display:block; font-size: 13px; font-weight:700; color: var(--moss); margin-bottom:6px; }
+.bm-nav { position: sticky; top: 0; z-index: 30; background: rgba(247,241,230,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bm-nav-in { max-width: 1180px; margin: 0 auto; padding: 10px 24px; display:flex; align-items:center; gap: 6px; flex-wrap: wrap; }
+.bm-nav .brand { font-weight: 700; font-size: 13.5px; color: var(--bark); margin-right: 10px; }
+.bm-nav a { font-size: 13px; color: var(--ink2); text-decoration: none; padding: 6px 12px; border-radius: 999px; }
+.bm-nav a:hover { background: #efe3cc; color: var(--ink); }
+.bm-nav a.cta { margin-left: auto; background: var(--moss); color: #fff; }
+.bm-nav a.cta:hover { background: #3b5f2b; color: #fff; }
+.bm section[id] { scroll-margin-top: 70px; }
 .bm .foot { font-size: 12px; color: var(--mute); margin-top: 14px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 </head>
 <body>
 <div class="bm">
+<nav class="bm-nav"><div class="bm-nav-in">
+  <span class="brand">Biomassa Suralaya 8</span>
+  <a href="#bulanan">Bulanan</a>
+  <a href="#harian">Harian</a>
+  <a href="#mitra">Mitra</a>
+  <a href="#daftar">Daftar pengadaan</a>
+  <a href="#pj">PJ</a>
+  <a href="#alur">Alur</a>
+  <a class="cta" href="./pengadaan/">Pengadaan EPI →</a>
+</div></nav>
 <header class="bm-hero"><div class="bm-wrap">
   <span class="bm-kicker">● Biomassa Sawdust · Pengendalian Operasi</span>
   <h1>PLTU Suralaya 8: pasokan sawdust</h1>
@@ -67,14 +85,14 @@
     <div class="kpi"><div class="k">Truk tercatat</div><div class="v"><span data-draw="kTruk" data-source="tot" data-field="value" data-where="metric=truk">—</span></div><div class="n">Jumlah truk aktual</div></div>
   </div>
 
-  <section class="panel">
+  <section class="panel" id="bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
     <div class="legend"><span><span class="sw" style="background:#d9b98a"></span>Target</span><span><span class="sw" style="background:#4d7c3a"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="harian">
     <h2>Harian</h2>
     <p class="sub">Pilih bulan untuk melihat target dan realisasi per hari, serta kumulatifnya.</p>
     <div class="row">
@@ -91,13 +109,13 @@
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="mitra">
     <h2>Mitra dan volume</h2>
     <p class="sub">Volume per mitra dari daftar PJ pengadaan (ton).</p>
     <div class="chart" data-draw="mitra-chart" data-source="pjmitra" role="img" aria-label="Diagram batang volume pengadaan per mitra"></div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="daftar">
     <h2>Daftar pengadaan</h2>
     <p class="sub">Monitoring pengadaan mitra. Biomassa dibuat berkesinambungan: setiap mitra baru masuk ke daftar pengadaan.</p>
     <div class="tablewrap">
@@ -116,7 +134,7 @@
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="pj">
     <h2>Daftar PJ</h2>
     <p class="sub">Perjanjian jual beli per mitra, lengkap dengan volume dan kalori.</p>
     <div class="tablewrap">
@@ -133,7 +151,7 @@
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="alur">
     <h2>Alur pelaporan</h2>
     <p class="sub">Dari mitra sampai arsip.</p>
     <ol class="steps">
