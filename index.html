@@ -594,13 +594,13 @@ thead th { font-size: 12px !important; }
       </div>
       <div class="foot">Status dihitung dari kolom Keterangan (lihat info di Tahap pengadaan). Tanggal ditampilkan seperti di sumber bila tidak terbaca.</div>
     </section></div>
-<div class="bm view" id="v-bm-bulanan"><div class="bm-body bm-flat"><section class="panel" id="bm-bulanan">
+<div class="bm view" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
     <div class="legend"><span><span class="sw" style="background:var(--sand)"></span>Target</span><span><span class="sw" style="background:var(--moss)"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section><section class="panel"><h2>Rincian per bulan</h2><p class="sub">Angka per bulan dari sheet Total.</p><div class="tablewrap"><table><thead><tr><th class="">Bulan</th><th class="num">Target (kg)</th><th class="num">Delivery order (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Capaian</th><th class="num">Truk</th></tr></thead><tbody data-draw="bm-monthly-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-harian"><div class="bm-body bm-flat"><section class="panel" id="bm-harian">
+<div class="bm view" id="v-bm-harian"><div class="bm-body bm-flat"><div class="kpis" id="x-harian"></div><section class="panel" id="bm-harian">
     <h2>Harian</h2>
     <p class="sub">Pilih bulan untuk melihat target dan realisasi per hari, serta kumulatifnya.</p>
     <div class="row">
@@ -616,12 +616,12 @@ thead th { font-size: 12px !important; }
     <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:var(--ember)"></span>Realisasi kumulatif</span><span><span class="sw" style="background:var(--sand)"></span>Target kumulatif</span></div>
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section><section class="panel"><h2>Rincian harian</h2><p class="sub">Mengikuti bulan yang dipilih di atas.</p><div class="tablewrap"><table><thead><tr><th class="">Tanggal</th><th class="num">Target (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Target kumulatif</th><th class="num">Realisasi kumulatif</th></tr></thead><tbody data-draw="harian-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-mitra"><div class="bm-body bm-flat"><section class="panel" id="bm-mitra">
+<div class="bm view" id="v-bm-mitra"><div class="bm-body bm-flat"><div class="kpis" id="x-mitra"></div><section class="panel" id="bm-mitra">
     <h2>Mitra dan volume</h2>
     <p class="sub">Volume per mitra dari daftar PJ pengadaan (ton).</p>
     <div class="chart" data-draw="mitra-chart" data-source="pjmitra" role="img" aria-label="Diagram batang volume pengadaan per mitra"></div>
   </section><section class="panel"><h2>Semua mitra</h2><p class="sub">Volume dan porsi tiap mitra dari daftar PJ.</p><div class="tablewrap"><table><thead><tr><th class="">Mitra</th><th class="num">Volume (ton)</th><th class="num">Porsi</th></tr></thead><tbody data-draw="pjmitra-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-daftar"><div class="bm-body bm-flat"><section class="panel" id="bm-daftar">
+<div class="bm view" id="v-bm-daftar"><div class="bm-body bm-flat"><div class="kpis" id="x-daftar"></div><section class="panel" id="bm-daftar">
     <h2>Daftar pengadaan</h2>
     <p class="sub">Monitoring pengadaan mitra. Biomassa dibuat berkesinambungan: setiap mitra baru masuk ke daftar pengadaan.</p><div class="bm-chips" data-draw="mitra-sum"></div>
     <div class="tablewrap">
@@ -639,7 +639,7 @@ thead th { font-size: 12px !important; }
       </table>
     </div>
   </section></div></div>
-<div class="bm view" id="v-bm-pj"><div class="bm-body bm-flat"><section class="panel" id="bm-pj">
+<div class="bm view" id="v-bm-pj"><div class="bm-body bm-flat"><div class="kpis" id="x-pj"></div><section class="panel" id="bm-pj">
     <h2>Daftar PJ</h2>
     <p class="sub">Perjanjian jual beli per mitra, lengkap dengan volume dan kalori.</p><div class="bm-chips" data-draw="pj-sum"></div>
     <div class="tablewrap">
@@ -665,7 +665,17 @@ thead th { font-size: 12px !important; }
       <li>BAST dibuat untuk setiap penerimaan.</li>
       <li>Hardcopy dikirim ke kantor, lalu hasil scan dimasukkan ke sistem.</li>
     </ol>
-  <p class="foot">Data dari Google Sheet monitoring biomassa. Angka sudah termasuk truk yang diterima PLTU.</p></section></div></div>
+  <p class="foot">Data dari Google Sheet monitoring biomassa. Angka sudah termasuk truk yang diterima PLTU.</p></section>
+  <section class="panel"><h2>Istilah</h2><p class="sub">Arti kata yang sering muncul di dashboard ini.</p>
+  <div class="tablewrap"><table><thead><tr><th>Istilah</th><th>Arti</th></tr></thead><tbody>
+  <tr><td>Target</td><td>Jumlah sawdust yang direncanakan masuk ke PLTU per periode.</td></tr>
+  <tr><td>Delivery order</td><td>Pesanan pengiriman dari PLTU ke mitra, sebelum truk datang.</td></tr>
+  <tr><td>Realisasi diterima</td><td>Sawdust yang sudah ditimbang dan diterima (accepted) PLTU.</td></tr>
+  <tr><td>Ditolak</td><td>Sawdust yang tidak lolos pemeriksaan dan tidak dihitung sebagai realisasi.</td></tr>
+  <tr><td>BAST</td><td>Berita acara serah terima untuk setiap penerimaan.</td></tr>
+  <tr><td>Hardcopy</td><td>Dokumen cetak yang dikirim ke kantor, lalu discan dan dimasukkan ke sistem.</td></tr>
+  </tbody></table></div></section></div></div>
+
 </main>
 </div>
 
@@ -1707,6 +1717,87 @@ function renderExtras(F, KF) {
     setTimeout(() => window.dispatchEvent(new Event('resize')), 20);
   }));
   mark();
+})();
+</script>
+
+<script>
+(function () {
+  const fmt = (n) => Number(n).toLocaleString('id-ID', { maximumFractionDigits: 0 });
+  const fmtRp = (n) => n >= 1e12 ? 'Rp ' + (n / 1e12).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' T'
+    : n >= 1e9 ? 'Rp ' + (n / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M' : 'Rp ' + fmt(n);
+  const num = (v) => { const x = parseFloat(String(v || '').replace(',', '.')); return isFinite(x) ? x : 0; };
+  const tgl = (iso) => { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const kpi = (k, v, n) => '<div class="kpi"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + n + '</div></div>';
+  const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  const cut = (s, n) => (s || '').length > n ? s.slice(0, n - 1) + '…' : (s || '');
+
+  Promise.all([
+    d3.csv('data/monthly.csv'), d3.csv('data/harian.csv'), d3.csv('data/pj.csv'), d3.csv('data/pengadaan.csv')
+  ]).then(([monthly, harian, pj, pengadaan]) => {
+    // Bulanan
+    const act = monthly.filter((r) => num(r.realisasi_kg) > 0);
+    const top = act.reduce((a, b) => (num(b.realisasi_kg) > num(a.realisasi_kg) ? b : a), act[0] || {});
+    const best = act.reduce((a, b) => (num(b.pct) > num(a.pct) ? b : a), act[0] || {});
+    const avgReal = act.reduce((t, r) => t + num(r.realisasi_kg), 0) / (act.length || 1);
+    const avgTruk = act.reduce((t, r) => t + num(r.truk), 0) / (act.length || 1);
+    put('x-bulanan',
+      kpi('Bulan tertinggi', fmt(num(top.realisasi_kg)) + ' kg', top.label || '—') +
+      kpi('Rata-rata per bulan', fmt(avgReal) + ' kg', 'Dari ' + act.length + ' bulan berjalan') +
+      kpi('Rata-rata truk', fmt(avgTruk), 'Truk per bulan aktif') +
+      kpi('Capaian terbaik', (num(best.pct) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%', best.label || '—'));
+
+    // Harian (ikut bulan yang dipilih)
+    const drawHarian = () => {
+      const sel = (document.getElementById('bm-sheet') || {}).value;
+      const rows = harian.filter((r) => r.sheet === sel);
+      const aktif = rows.filter((r) => num(r.realisasi_kg) > 0);
+      const peak = rows.reduce((a, b) => (num(b.realisasi_kg) > num(a.realisasi_kg) ? b : a), rows[0] || {});
+      const truk = rows.reduce((t, r) => t + num(r.truk), 0);
+      const rejKg = rows.reduce((t, r) => t + num(r.rej_kg), 0);
+      const rejTruk = rows.reduce((t, r) => t + num(r.rej_truk), 0);
+      const avg = aktif.reduce((t, r) => t + num(r.realisasi_kg), 0) / (aktif.length || 1);
+      put('x-harian',
+        kpi('Hari aktif', fmt(aktif.length), 'Hari dengan realisasi di ' + (sel || '—')) +
+        kpi('Rata-rata per hari', fmt(avg) + ' kg', 'Hanya hari aktif') +
+        kpi('Hari tertinggi', fmt(num(peak.realisasi_kg)) + ' kg', peak.tanggal ? tgl(peak.tanggal) : '—') +
+        kpi('Truk bulan ini', fmt(truk), 'Ditolak: ' + fmt(rejTruk) + ' truk, ' + fmt(rejKg) + ' kg'));
+    };
+    drawHarian();
+    const sheetSel = document.getElementById('bm-sheet');
+    if (sheetSel) sheetSel.addEventListener('change', drawHarian);
+
+    // Mitra & volume (dari daftar PJ)
+    const pjOk = pj.filter((r) => (r.mitra || '').trim() && num(r.volume_ton) > 0);
+    const byMitra = {};
+    pjOk.forEach((r) => { byMitra[r.mitra.trim()] = (byMitra[r.mitra.trim()] || 0) + num(r.volume_ton); });
+    const mList = Object.entries(byMitra).sort((a, b) => b[1] - a[1]);
+    const totVol = mList.reduce((t, x) => t + x[1], 0);
+    put('x-mitra',
+      kpi('Jumlah mitra', fmt(mList.length), 'Mitra dengan volume PJ') +
+      kpi('Mitra terbesar', mList.length ? cut(mList[0][0], 14) : '—', mList.length ? (mList[0][1] / totVol * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '% dari total volume' : '—') +
+      kpi('Total volume PJ', fmt(totVol) + ' ton', 'Dari ' + pjOk.length + ' PJ') +
+      kpi('Rata-rata per PJ', fmt(totVol / (pjOk.length || 1)) + ' ton', 'Volume rata-rata tiap PJ'));
+
+    // Daftar pengadaan biomassa
+    const pOk = pengadaan.filter((r) => (r.nama || '').trim());
+    const mitraSet = new Set(pOk.map((r) => (r.penyedia || '').trim()).filter(Boolean));
+    const done = pOk.filter((r) => /done/i.test(r.keterangan || '')).length;
+    put('x-daftar',
+      kpi('Pengadaan', fmt(pOk.length), 'Baris di daftar mitra') +
+      kpi('Total RAB', fmtRp(pOk.reduce((t, r) => t + num(r.nilai_rab), 0)), 'Nilai RAB seluruh pengadaan') +
+      kpi('Total nilai kontrak', fmtRp(pOk.reduce((t, r) => t + num(r.nilai_kontrak), 0)), 'Dari baris yang sudah berkontrak') +
+      kpi('Mitra unik', fmt(mitraSet.size), 'Penyedia berbeda') +
+      kpi('Selesai', fmt(done), 'Keterangan Done'));
+
+    // Daftar PJ
+    const kal = pjOk.map((r) => num(r.kalori)).filter((x) => x > 0);
+    const kalAvg = kal.reduce((t, x) => t + x, 0) / (kal.length || 1);
+    put('x-pj',
+      kpi('Jumlah PJ', fmt(pj.filter((r) => (r.no_pj || '').trim()).length), 'Perjanjian jual beli') +
+      kpi('Total volume', fmt(totVol) + ' ton', 'Semua mitra') +
+      kpi('Rata-rata kalori', fmt(kalAvg), 'kcal/kg, dari PJ yang terisi') +
+      kpi('Kalori tertinggi', fmt(kal.length ? Math.max(...kal) : 0), 'Terendah: ' + fmt(kal.length ? Math.min(...kal) : 0)));
+  }).catch((err) => console.warn('Ringkasan biomassa gagal dimuat:', err));
 })();
 </script>
 </body>
