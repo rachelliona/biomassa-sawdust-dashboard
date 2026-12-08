@@ -399,11 +399,11 @@ body { color: var(--ink); }
 <h2 class="ov-h">Pengadaan PEI 2026</h2>
 <div class="sub-blk"><section id="ringkasan" class="sec">
       <div class="kpis">
-        <button class="kpi" data-kpi="jumlah" style="--ac:#4d7c3a" type="button"><div class="k">Pengadaan</div><div class="v" id="k-jumlah">—</div><div class="n">No BA sesuai filter</div></button>
-        <button class="kpi" data-kpi="rab" style="--ac:#5b3a1e" type="button"><div class="k">Total RAB</div><div class="v" id="k-rab">—</div><div class="n">Nilai RAB pengadaan</div></button>
-        <button class="kpi" data-kpi="kontrak" style="--ac:#b45309" type="button"><div class="k">Nilai kontrak</div><div class="v" id="k-kontrak">—</div><div class="n">Semua baris kontrak</div></button>
-        <button class="kpi" data-kpi="mitra" style="--ac:#8b5e34" type="button"><div class="k">Mitra</div><div class="v" id="k-mitra">—</div><div class="n">Penyedia unik</div></button>
-        <button class="kpi" data-kpi="selesai" style="--ac:#3f7d3a" type="button"><div class="k">Selesai</div><div class="v" id="k-selesai">—</div><div class="n">Keterangan Done</div></button>
+        <button class="kpi" data-kpi="jumlah" style="--ac:var(--moss)" type="button"><div class="k">Pengadaan</div><div class="v" id="k-jumlah">—</div><div class="n">No BA sesuai filter</div></button>
+        <button class="kpi" data-kpi="rab" style="--ac:var(--bark)" type="button"><div class="k">Total RAB</div><div class="v" id="k-rab">—</div><div class="n">Nilai RAB pengadaan</div></button>
+        <button class="kpi" data-kpi="kontrak" style="--ac:var(--ember)" type="button"><div class="k">Nilai kontrak</div><div class="v" id="k-kontrak">—</div><div class="n">Semua baris kontrak</div></button>
+        <button class="kpi" data-kpi="mitra" style="--ac:var(--bark2)" type="button"><div class="k">Mitra</div><div class="v" id="k-mitra">—</div><div class="n">Penyedia unik</div></button>
+        <button class="kpi" data-kpi="selesai" style="--ac:var(--moss3)" type="button"><div class="k">Selesai</div><div class="v" id="k-selesai">—</div><div class="n">Keterangan Done</div></button>
       </div>
     </section></div>
 <h2 class="ov-h">Biomassa Suralaya 8</h2>
@@ -432,7 +432,7 @@ body { color: var(--ink); }
           </div>
         </div>
         <div class="chart" id="c-trend"></div>
-        <div class="legend"><span><i style="background:#5b3a1e"></i>Diajukan per bulan</span><span><i style="background:#4d7c3a"></i>Kumulatif</span></div>
+        <div class="legend"><span><i style="background:var(--bark)"></i>Diajukan per bulan</span><span><i style="background:var(--moss)"></i>Kumulatif</span></div>
       </div>
       <div class="card" id="corong">
         <div class="card-h">
@@ -525,7 +525,7 @@ body { color: var(--ink); }
 <div class="bm view" id="v-bm-bulanan"><div class="bm-body bm-flat"><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
-    <div class="legend"><span><span class="sw" style="background:#d9b98a"></span>Target</span><span><span class="sw" style="background:#4d7c3a"></span>Realisasi</span></div>
+    <div class="legend"><span><span class="sw" style="background:var(--sand)"></span>Target</span><span><span class="sw" style="background:var(--moss)"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section><section class="panel"><h2>Rincian per bulan</h2><p class="sub">Angka per bulan dari sheet Total.</p><div class="tablewrap"><table><thead><tr><th class="">Bulan</th><th class="num">Target (kg)</th><th class="num">Delivery order (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Capaian</th><th class="num">Truk</th></tr></thead><tbody data-draw="bm-monthly-rows"></tbody></table></div></section></div></div>
 <div class="bm view" id="v-bm-harian"><div class="bm-body bm-flat"><section class="panel" id="bm-harian">
@@ -539,9 +539,9 @@ body { color: var(--ink); }
         <option selected>Juli 2026</option><option>Agustus 2026</option><option>September 2026</option>
       </select>
     </div>
-    <div class="legend"><span><span class="sw" style="background:#d9b98a"></span>Target harian</span><span><span class="sw" style="background:#4d7c3a"></span>Realisasi harian</span></div>
+    <div class="legend"><span><span class="sw" style="background:var(--sand)"></span>Target harian</span><span><span class="sw" style="background:var(--moss)"></span>Realisasi harian</span></div>
     <div class="chart" data-draw="harian-chart" data-source="harian" role="img" aria-label="Grafik batang target dan realisasi harian"></div>
-    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:#b45309"></span>Realisasi kumulatif</span><span><span class="sw" style="background:#d9b98a"></span>Target kumulatif</span></div>
+    <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:var(--ember)"></span>Realisasi kumulatif</span><span><span class="sw" style="background:var(--sand)"></span>Target kumulatif</span></div>
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section><section class="panel"><h2>Rincian harian</h2><p class="sub">Mengikuti bulan yang dipilih di atas.</p><div class="tablewrap"><table><thead><tr><th class="">Tanggal</th><th class="num">Target (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Target kumulatif</th><th class="num">Realisasi kumulatif</th></tr></thead><tbody data-draw="harian-rows"></tbody></table></div></section></div></div>
 <div class="bm view" id="v-bm-mitra"><div class="bm-body bm-flat"><section class="panel" id="bm-mitra">
