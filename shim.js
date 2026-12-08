@@ -1,7 +1,7 @@
 /* Minimal stand-in for the Dashboard runtime, so the same page runs from a static folder.
    Loads the CSVs in data/, then runs calcs and drawings. Reads only; nothing is sent anywhere. */
 (function () {
-  const FILES = { bulanan: 'data/monthly.csv', harian: 'data/harian.csv', mitra: 'data/pengadaan.csv', pj: 'data/pj.csv', pengadaan: 'pengadaan/data/pengadaan.csv', kontrak: 'pengadaan/data/kontrak.csv' };
+  const FILES = { bulanan: 'data/monthly.csv', harian: 'data/harian.csv', mitra: 'data/pengadaan.csv', pj: 'data/pj.csv' };
   const rows = {}, status = {}, calcs = {}, draws = {}, onData = [];
   let ready = false;
 
