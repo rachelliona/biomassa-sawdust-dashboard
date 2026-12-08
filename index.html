@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monitoring Biomassa &amp; Pengadaan, PT PLN EPI Investasi</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/index.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
 :root { --s0:var(--page); --s1:var(--card1); --s2:#171b23; --text:var(--ink); --muted:var(--ink2); --dim:var(--mute); --gold:var(--bark); --gold2:var(--sand2); --green:var(--moss3); --sky:var(--moss); --violet:var(--bark2); --amber:var(--gold); --red:var(--rust); --line:rgba(43,29,18,.085); --line2:rgba(43,29,18,.14); }
@@ -395,6 +394,29 @@ thead th { font-size: 12px !important; }
 .bm h2, .ov-h { font-variation-settings: "opsz" 72; }
 .bm .lede { font-family: "Inter Variable", Inter, system-ui, sans-serif !important; font-size: 18px !important; }
 .bm .lede { color: var(--heroSub); }
+
+/* menu ringkas + tab Pasokan */
+.ptabs { display:inline-flex; gap:6px; background: var(--card1); border:1px solid var(--line); border-radius: 999px; padding: 4px; margin: 6px 0 4px; }
+.ptab { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--mute); padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+.ptab.on { background: var(--moss); color: #fff; }
+.ptab:not(.on):hover { color: var(--ink); }
+
+/* font: Apple (SF Pro) di Mac/iPhone, dengan bold lebih tegas */
+body, .bm, .bm h1, .bm h2, .ov-h, .card h2, .topbar h1, .bm-mhead h3, .mhead h3, .gate h2, .navitem, .ptab, .kpi .v, .bm .kpi .v, button, input, select, table {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, system-ui, "Segoe UI", sans-serif !important; }
+.topbar h1 { font-weight: 700 !important; letter-spacing: -.02em !important; }
+.card h2 { font-weight: 700 !important; }
+.bm h1 { font-weight: 800 !important; letter-spacing: -.03em !important; font-variation-settings: normal !important; }
+.bm h2, .ov-h { font-weight: 750 !important; letter-spacing: -.02em !important; font-variation-settings: normal !important; }
+.bm .lede { font-weight: 500 !important; }
+.kpi .v, .bm .kpi .v { font-weight: 800 !important; letter-spacing: -.03em !important; }
+.bm .kpi .v { font-size: 25px !important; white-space: nowrap; }
+.kpi .k, .bm .kpi .k { font-weight: 700 !important; }
+.navitem.active { font-weight: 700 !important; }
+.navitem { font-weight: 600 !important; }
+.navlabel, .bm th, thead th { font-weight: 700 !important; }
+.ptab { font-weight: 700 !important; }
+.bm .chip b, .chip b, .bm-chip b { font-weight: 800 !important; }
 </style>
 </head>
 <body>
@@ -423,18 +445,11 @@ thead th { font-size: 12px !important; }
   <div class="themes" id="themes"><button type="button" class="th-btn" data-theme="sawdust" title="Sawdust"><i></i><span>Sawdust</span></button><button type="button" class="th-btn" data-theme="hutan" title="Hutan"><i></i><span>Hutan</span></button><button type="button" class="th-btn" data-theme="biogas" title="Biogas"><i></i><span>Biogas</span></button><button type="button" class="th-btn" data-theme="bara" title="Bara"><i></i><span>Bara</span></button><button type="button" class="th-btn" data-theme="daun" title="Daun Pagi"><i></i><span>Daun Pagi</span></button></div>
   <div class="navlabel">Ringkasan</div>
   <a class="navitem" href="#ringkasan" data-nav="ringkasan">Ringkasan keseluruhan</a>
-  <div class="navlabel">Pengadaan PEI 2026</div>
-  <a class="navitem" href="#pe-tren" data-nav="pe-tren">Tren &amp; corong</a>
-  <a class="navitem" href="#pe-tahap" data-nav="pe-tahap">Tahap &amp; metode</a>
-  <a class="navitem" href="#pe-mitra" data-nav="pe-mitra">Mitra &amp; kontrak</a>
-  <a class="navitem" href="#pe-daftar" data-nav="pe-daftar">Daftar pengadaan <span class="cnt" id="nav-count">—</span></a>
-  <div class="navlabel">Biomassa Suralaya 8</div>
-  <a class="navitem" href="#bm-bulanan" data-nav="bm-bulanan">Bulanan</a>
-  <a class="navitem" href="#bm-harian" data-nav="bm-harian">Harian</a>
-  <a class="navitem" href="#bm-mitra" data-nav="bm-mitra">Mitra &amp; volume</a>
-  <a class="navitem" href="#bm-daftar" data-nav="bm-daftar">Daftar pengadaan biomassa</a>
-  <a class="navitem" href="#bm-pj" data-nav="bm-pj">Daftar PJ</a>
-  <a class="navitem" href="#bm-alur" data-nav="bm-alur">Alur pelaporan</a>
+  <div class="navlabel">Pengadaan</div>
+  <a class="navitem" href="#pe-epi" data-nav="pe-epi">Pengadaan dengan EPI <span class="cnt" id="nav-count">—</span></a>
+  <a class="navitem" href="#pe-mitra" data-nav="pe-mitra">Pengadaan dengan Mitra</a>
+  <div class="navlabel">Biomassa</div>
+  <a class="navitem" href="#pasokan" data-nav="pasokan">Pasokan</a>
   <div class="sideFoot">Sumber: sheet Monitoring Pengadaan Mitra, Daftar Pengadaan PEI 2026, dan Daftar PJ biomassa. Klik grafik, baris, atau kartu untuk detail.</div>
 </aside>
 
@@ -495,7 +510,8 @@ thead th { font-size: 12px !important; }
 
   </div></div>
 </div>
-<div class="view" id="v-pe-tren"><section class="sec grid g-2-1">
+<div class="view" id="v-pe-epi"></div>
+<div class="view" data-group="pe-epi" id="v-pe-tren"><section class="sec grid g-2-1">
       <div class="card" id="tren">
         <div class="card-h">
           <div>
@@ -516,7 +532,7 @@ thead th { font-size: 12px !important; }
         <div class="chart" id="c-funnel"></div>
       </div>
     </section><section class="sec grid g-2"><div class="card"><div class="card-h"><div><h2>RAB per bulan</h2><div class="sub">Total RAB pengadaan per bulan pengajuan.</div></div></div><div class="chart" id="c-rab-bulan"></div></div><div class="card"><div class="card-h"><div><h2>Pengajuan per PLTU</h2><div class="sub">Jumlah pengadaan per PLTU.</div></div></div><div class="chart" id="c-pltu"></div></div></section></div>
-<div class="view" id="v-pe-tahap"><section class="sec grid g-3">
+<div class="view" data-group="pe-epi" id="v-pe-tahap"><section class="sec grid g-3">
       <div class="card" id="tahap">
         <div class="card-h">
           <div>
@@ -566,7 +582,7 @@ thead th { font-size: 12px !important; }
         <div class="chart" id="c-mitra-count"></div>
       </div>
     </section><section class="sec card"><div class="card-h"><div><h2>Semua mitra</h2><div class="sub">Klik baris untuk daftar kontrak mitra.</div></div></div><div id="mitra-full"></div></section></div>
-<div class="view" id="v-pe-daftar"><section class="sec card" id="daftar">
+<div class="view" data-group="pe-epi" id="v-pe-daftar"><section class="sec card" id="daftar">
       <div class="card-h">
         <div>
           <h2>Daftar pengadaan</h2>
@@ -594,13 +610,14 @@ thead th { font-size: 12px !important; }
       </div>
       <div class="foot">Status dihitung dari kolom Keterangan (lihat info di Tahap pengadaan). Tanggal ditampilkan seperti di sumber bila tidak terbaca.</div>
     </section></div>
-<div class="bm view" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
+<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
+<div class="bm view" data-group="pasokan" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
     <div class="legend"><span><span class="sw" style="background:var(--sand)"></span>Target</span><span><span class="sw" style="background:var(--moss)"></span>Realisasi</span></div>
     <div class="chart" data-draw="bulanan-chart" data-source="bulanan" role="img" aria-label="Diagram batang target dan realisasi per bulan"></div>
   </section><section class="panel"><h2>Rincian per bulan</h2><p class="sub">Angka per bulan dari sheet Total.</p><div class="tablewrap"><table><thead><tr><th class="">Bulan</th><th class="num">Target (kg)</th><th class="num">Delivery order (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Capaian</th><th class="num">Truk</th></tr></thead><tbody data-draw="bm-monthly-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-harian"><div class="bm-body bm-flat"><div class="kpis" id="x-harian"></div><section class="panel" id="bm-harian">
+<div class="bm view" data-group="pasokan" id="v-bm-harian"><div class="bm-body bm-flat"><div class="kpis" id="x-harian"></div><section class="panel" id="bm-harian">
     <h2>Harian</h2>
     <p class="sub">Pilih bulan untuk melihat target dan realisasi per hari, serta kumulatifnya.</p>
     <div class="row">
@@ -616,12 +633,12 @@ thead th { font-size: 12px !important; }
     <div class="legend" style="margin-top:14px"><span><span class="sw" style="background:var(--ember)"></span>Realisasi kumulatif</span><span><span class="sw" style="background:var(--sand)"></span>Target kumulatif</span></div>
     <div class="chart" data-draw="kum-chart" data-source="harian" role="img" aria-label="Grafik kumulatif target dan realisasi"></div>
   </section><section class="panel"><h2>Rincian harian</h2><p class="sub">Mengikuti bulan yang dipilih di atas.</p><div class="tablewrap"><table><thead><tr><th class="">Tanggal</th><th class="num">Target (kg)</th><th class="num">Realisasi (kg)</th><th class="num">Target kumulatif</th><th class="num">Realisasi kumulatif</th></tr></thead><tbody data-draw="harian-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-mitra"><div class="bm-body bm-flat"><div class="kpis" id="x-mitra"></div><section class="panel" id="bm-mitra">
+<div class="bm view" data-group="pasokan" id="v-bm-mitra"><div class="bm-body bm-flat"><div class="kpis" id="x-mitra"></div><section class="panel" id="bm-mitra">
     <h2>Mitra dan volume</h2>
     <p class="sub">Volume per mitra dari daftar PJ pengadaan (ton).</p>
     <div class="chart" data-draw="mitra-chart" data-source="pjmitra" role="img" aria-label="Diagram batang volume pengadaan per mitra"></div>
   </section><section class="panel"><h2>Semua mitra</h2><p class="sub">Volume dan porsi tiap mitra dari daftar PJ.</p><div class="tablewrap"><table><thead><tr><th class="">Mitra</th><th class="num">Volume (ton)</th><th class="num">Porsi</th></tr></thead><tbody data-draw="pjmitra-rows"></tbody></table></div></section></div></div>
-<div class="bm view" id="v-bm-daftar"><div class="bm-body bm-flat"><div class="kpis" id="x-daftar"></div><section class="panel" id="bm-daftar">
+<div class="bm view" data-group="pe-mitra" id="v-bm-daftar"><div class="bm-body bm-flat"><div class="kpis" id="x-daftar"></div><section class="panel" id="bm-daftar">
     <h2>Daftar pengadaan</h2>
     <p class="sub">Monitoring pengadaan mitra. Biomassa dibuat berkesinambungan: setiap mitra baru masuk ke daftar pengadaan.</p><div class="bm-chips" data-draw="mitra-sum"></div>
     <div class="tablewrap">
@@ -639,7 +656,7 @@ thead th { font-size: 12px !important; }
       </table>
     </div>
   </section></div></div>
-<div class="bm view" id="v-bm-pj"><div class="bm-body bm-flat"><div class="kpis" id="x-pj"></div><section class="panel" id="bm-pj">
+<div class="bm view" data-group="pasokan" id="v-bm-pj"><div class="bm-body bm-flat"><div class="kpis" id="x-pj"></div><section class="panel" id="bm-pj">
     <h2>Daftar PJ</h2>
     <p class="sub">Perjanjian jual beli per mitra, lengkap dengan volume dan kalori.</p><div class="bm-chips" data-draw="pj-sum"></div>
     <div class="tablewrap">
@@ -655,7 +672,7 @@ thead th { font-size: 12px !important; }
       </table>
     </div>
   </section></div></div>
-<div class="bm view" id="v-bm-alur"><div class="bm-body bm-flat"><section class="panel" id="bm-alur">
+<div class="bm view" data-group="pasokan" id="v-bm-alur"><div class="bm-body bm-flat"><section class="panel" id="bm-alur">
     <h2>Alur pelaporan</h2>
     <p class="sub">Dari mitra sampai arsip.</p>
     <ol class="steps">
@@ -1597,12 +1614,26 @@ dash.setLink('bulanan');
 <script>
 (function () {
   const navs = [...document.querySelectorAll('.navitem')];
+  let pTab = 'bulanan';
+  function applyPTab() {
+    const b = document.getElementById('v-bm-bulanan'), h = document.getElementById('v-bm-harian');
+    const inPasokan = (location.hash || '').replace('#', '') === 'pasokan';
+    if (b) b.hidden = inPasokan && pTab !== 'bulanan';
+    if (h) h.hidden = inPasokan ? pTab !== 'harian' : true;
+    document.querySelectorAll('.ptab').forEach((t) => t.classList.toggle('on', t.dataset.ptab === pTab));
+  }
+  document.querySelectorAll('.ptab').forEach((t) => t.addEventListener('click', () => {
+    pTab = t.dataset.ptab; applyPTab();
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+  }));
   function route() {
     let id = (location.hash || '').replace('#', '');
     if (!document.getElementById('v-' + id)) id = 'ringkasan';
-    document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'v-' + id; });
+    if (id === 'pasokan') pTab = pTab || 'bulanan';
+    document.querySelectorAll('.view').forEach((v) => { v.hidden = !(v.id === 'v-' + id || v.dataset.group === id); });
+    applyPTab();
     navs.forEach((a) => a.classList.toggle('active', a.dataset.nav === id));
-    const pe = id.startsWith('pe-');
+    const pe = id === 'pe-epi' || id === 'pe-mitra';
     document.querySelectorAll('.pe-only').forEach((el) => { el.style.display = pe ? '' : 'none'; });
     document.getElementById('crumb').textContent = id === 'ringkasan' ? 'PLN EPI Investasi · Ringkasan' : pe ? 'PLN EPI Investasi · Pengadaan' : 'PLN EPI Investasi · Biomassa Sawdust';
     document.getElementById('pageTitle').textContent = id === 'ringkasan' ? 'Ringkasan Pengadaan & Biomassa 2026' : pe ? 'Monitoring Pengadaan 2026' : 'Biomassa Sawdust 2026';
@@ -1735,6 +1766,9 @@ function renderExtras(F, KF) {
     d3.csv('data/monthly.csv'), d3.csv('data/harian.csv'), d3.csv('data/pj.csv'), d3.csv('data/pengadaan.csv')
   ]).then(([monthly, harian, pj, pengadaan]) => {
     // Bulanan
+    const targetKontrak = monthly.reduce((t, r) => t + num(r.target_kg), 0);
+    const realTotal = monthly.reduce((t, r) => t + num(r.realisasi_kg), 0);
+    const sisaKontrak = targetKontrak - realTotal;
     const act = monthly.filter((r) => num(r.realisasi_kg) > 0);
     const top = act.reduce((a, b) => (num(b.realisasi_kg) > num(a.realisasi_kg) ? b : a), act[0] || {});
     const best = act.reduce((a, b) => (num(b.pct) > num(a.pct) ? b : a), act[0] || {});
@@ -1744,7 +1778,8 @@ function renderExtras(F, KF) {
       kpi('Bulan tertinggi', fmt(num(top.realisasi_kg)) + ' kg', top.label || '—') +
       kpi('Rata-rata per bulan', fmt(avgReal) + ' kg', 'Dari ' + act.length + ' bulan berjalan') +
       kpi('Rata-rata truk', fmt(avgTruk), 'Truk per bulan aktif') +
-      kpi('Capaian terbaik', (num(best.pct) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%', best.label || '—'));
+      kpi('Capaian terbaik', (num(best.pct) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%', best.label || '—') +
+      kpi('Sisa kontrak', fmt(sisaKontrak) + ' kg', 'Target ' + fmt(targetKontrak) + ' kg dikurangi realisasi'));
 
     // Harian (ikut bulan yang dipilih)
     const drawHarian = () => {
@@ -1756,11 +1791,16 @@ function renderExtras(F, KF) {
       const rejKg = rows.reduce((t, r) => t + num(r.rej_kg), 0);
       const rejTruk = rows.reduce((t, r) => t + num(r.rej_truk), 0);
       const avg = aktif.reduce((t, r) => t + num(r.realisasi_kg), 0) / (aktif.length || 1);
+      const realKum = rows.reduce((t, r) => t + num(r.realisasi_kg), 0);
+      const mRow = monthly.find((m) => m.label === sel) || {};
+      const doBulan = num(mRow.delivery_order_kg);
+      const sisaDO = doBulan - realKum;
       put('x-harian',
         kpi('Hari aktif', fmt(aktif.length), 'Hari dengan realisasi di ' + (sel || '—')) +
         kpi('Rata-rata per hari', fmt(avg) + ' kg', 'Hanya hari aktif') +
         kpi('Hari tertinggi', fmt(num(peak.realisasi_kg)) + ' kg', peak.tanggal ? tgl(peak.tanggal) : '—') +
-        kpi('Truk bulan ini', fmt(truk), 'Ditolak: ' + fmt(rejTruk) + ' truk, ' + fmt(rejKg) + ' kg'));
+        kpi('Truk bulan ini', fmt(truk), 'Ditolak: ' + fmt(rejTruk) + ' truk, ' + fmt(rejKg) + ' kg') +
+      kpi('Sisa DO bulan ini', fmt(sisaDO) + ' kg', 'DO ' + fmt(doBulan) + ' kg dikurangi realisasi harian'));
     };
     drawHarian();
     const sheetSel = document.getElementById('bm-sheet');
