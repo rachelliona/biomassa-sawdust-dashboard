@@ -1,0 +1,30 @@
+no_ba,nama,no_kontrak,tanggal_kontrak,nilai_kontrak,mitra,dokumen,keterangan,pltu,stage
+001,Pengadaan Bahan Bakar Biomassa Sawdust untuk Optimalisasi Pasokan di Stockpile Lampung Tahap 2,002.PJ/DAN.01.01/PLNEI010000/2026 (PT IBM),07 Januari 2026,1375000000.0,PT Iksir Berkah Mulia,Done,RKS dan KAK menunggu user,Suralaya 8,Proses
+001,Pengadaan Bahan Bakar Biomassa Sawdust untuk Optimalisasi Pasokan di Stockpile Lampung Tahap 2,003.PJ/DAN.01.01/PLNEI010000/2026 (PT BUL),,1100000000.0,PT Bio Utama Lamtorogung,,,Suralaya 8,Belum jelas
+002,"Pengadaan Biomassa Sawdust PLTU Indramayu, Pengoperasian dan Pemeliharaan Fasprod Ciamis",005.PJ/DAN.01.01/PLNEI010000/2026,22 Januari 2025,346500000.0,Koperasi Merah Putih,Done,RKS dan KAK menunggu user,Indramayu,Proses
+003,Pengadaan Bahan Bakar Biomassa Sawdust Untuk Optimalisasi Pasokan PLTU di Jawa Bagian Barat Tahun 2026,006.SPKPJ/DAN.01.01/PLNEI010000/2026,30 Januari 2026,448000000.0,PT Mitra Tunas Harapan,Done,DPL dan KAK menunggu dari user,Suralaya 8,Proses
+004,Pengadaan Bahan Bakar Biomassa woodchip PLTU Sebalang,010.PJ/DAN.01.01/PLNEI010000/2026 (PT PMN),04 Maret 2026,1072000000.0,PT Power Mandiri Nusantara,Done,menunggu penawaran mitra pembanding,Sebalang,Proses
+004,Pengadaan Bahan Bakar Biomassa woodchip PLTU Sebalang,011.PJ/DAN.01.01/PLNEI010000/2026 (Malgis),,1072000000.0,CV MALGIS BIO INDUSTRI,,menunggu dokumen DPT dan surat penawaran,Sebalang,Proses
+005,Pengadaan Bahan Bakar Biomassa sawdust PLTU Tarahan,012.PJ/DAN.01.01/PLNEI010000/2026,04 Maret 2026,2425000000.0,PT Senator Karya Maneges,,"masih proses daftar DPT, menunggu mitra lainnya",Tarahan,Proses
+006,Pengadaan Bahan Bakar Biomassa woodchip PLTU SLA 1-7,013.PJ/DAN.01.01/PLNEI010000/2026,04 Maret 2026,8299200000.0,PT Karya Sejahtera Method,Done,"masih menunggu pembanding, RKS, RAB dari user",,Proses
+007,Pengadaan Bahan Bakar Biomassa Sawdust untuk PLTU Teluk Balikpapan,015.PJ/DAN.01.01/PLNEI010000/2026,09 Maret 2026,5175000000.0,PT Berkah Rahayu Estu,Done,"menunggu mitra pembanding, KAK dan RKS menunggu dari User",,Proses
+008,Jual Beli Bahan Bakar Biomassa Sawdust untuk Optimalisasi Pasokan PLTU di Jawa Bagian Barat Tahun 2026,017.SPKJ/DAN.01.01/PLNEI010000/2026,31 Maret 2026,448000000.0,PT Mitra Tunas Harapan,,Menunggu dokumen Penawaran dari mitra dan proses minta ttd ke mitra,Suralaya 8,Proses
+009,Jasa Konsultan Perpajakan,018.SPKJ/DAN.01.01/PLNEI010000/2026,31 Maret 2026,0.0,Pak Ary Abu Hasan,,Menunggu dokumen Penawaran Mtra,,Proses
+(tanpa no),"Jasa Pengawas Lapangan dan Administrasi PLTU Sebalang, Tarahan, dan Suralaya 1-7",016.SPKJ/DAN.01.02/PLNEI010000/2026,12 Maret 2026,0.0,,,,,Belum jelas
+010,Jasa Assessment Penerapan GCG Standar Pengujian ACGS dan PUG-KI) 2025,020.SPKJ/DAN.01.02/PLNEI010000/2026,2026-04-13,86500080.0,PT Robere Manajemen Indonesia,Done,Done,,Selesai
+011,"Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Nusantara Power PLTU Indramayu, Pengoperasian dan Pemeliharaan Fasilitas Produksi Biomassa Ciamis",021.SPKJ/DAN.01.01/PLNEI010000/2026,2026-04-16,490000000.0,Koperasi Desa Merah Putih,Done,Menunggu dPL dan KAK,Indramayu,Proses
+012,Pengadaan Bahan Bakar Biomassa Cangkang Sawit PT PLN Indonesia Power PLTU Berau,022.PJ/DAN.01.01/PLNEI010000/2026,2026-04-21,9985000000.0,PT Berkah Rahayu Estu,Done,,,Belum jelas
+013,Jual Beli Bahan Bakar Biomassa Sawdust untuk Optimalisasi Pasokan PLTU di Jawa Bagian Barat Tahun 2026 Tahap 2,023.SPKJ/DAN.01.01/PLNEI010000/2026,2026-04-23,162000000.0,PT Citra Elektrindo Sejahtera Abadi,Done,DPL,Suralaya 8,Belum jelas
+014,Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Indonesia Power PLTU Suralaya 8,024.PJ/DAN.01.01/PLNEI010000/2026 (PT MTH),04-Mei-26,0.0,PT Mitra Tunas Harapan,,Menunggu Dokumen Penawaran dan pembuatan BA,Suralaya 8,Proses
+014,Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Indonesia Power PLTU Suralaya 8,025.PJ/DAN.01.01/PLNEI010000/2026 (CESA),,0.0,PT Citra Elektrindo Sejahtera Abadi,Done,,Suralaya 8,Belum jelas
+014,Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Indonesia Power PLTU Suralaya 8,026.PJ/DAN.01.01/PLNEI010000/2026 (BRE),,0.0,PT Berkah Rahayu estu,Done,,Suralaya 8,Belum jelas
+015,Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Indonesia Power PLTU Suralaya 8 Tahap 2,029.PJ/DAN.01.01/PLNEI010000/2026,15 Juni 2026,540000.0,PT Energi Pratama Industri Handal,Done,DPL,Suralaya 8,Belum jelas
+016,Pengadaan Bahan Bakar Biomassa Woodchip PT PLN NP PLTU Tenayan,031.PJ/DAN.01.01/PLNEI010000/2026,06 Juli 2026,7370000000.0,PT Prima Khatulistiwa Sinergi,Done,menunggu RKS,Tenayan,Proses
+016,Pengadaan Bahan Bakar Biomassa Woodchip PT PLN NP PLTU Tenayan,032.PJ/DAN.01.01/PLNEI010000/2026,06 Juli 2026,6030000000.0,PT Bumi Berdikari Sentosa,Done,,Tenayan,Belum jelas
+017,Pengadaan Jasa Konsultansi Lingkungan,039.SPKPJ/DAN.01.02/PLNEI010000/2026,11 Agustus 2026,100000000.0,Faris Muhammad Rabbani,Done,DPL belum,Konsultan Lingkungan,Proses
+018,Pengembangan Sarana dan Prasarana Pendukung Fasilitas Produksi Hub Lebak,040.SPKPJ/DAN.01.02/PLNEI010000/2026,21 Agustus 2026,145000050.0,CV Nessa Teknik,,menunggu DPL,Fasprod Lebak,Proses
+019,Pengadaan biocng UP Belawan,041.SPKPJ/DAN.01.02/PLNEI010000/2026,2026-09-01,496314000.0,PT KIS Biofuels Indonesia,,penawaran dan ttd BA sedang proses dimitra dan DPL belum dibuat,UP Belawan,Proses
+020,Jual beli bahan bakar biomassa mixed sawdust aren PLTU Indramayu,042.PJ/DAN.01.03/PLNEI010000/2026,2026-09-04,3365000000.0,Koperasi Desa Merah Putih,,,Indramayu,Belum jelas
+022,Jual Beli Bahan Bakar Biomassa Sawdust PT PLN Indonesia Power PLTU Suralaya 8 Tahap 3,045.SPKPJ/DAN.01.01/PLNEI010000/2026,2026-09-14,270000000.0,PT Bumi Energi Power,Done,Menunggu BA di tandatangani oleh mitra,SLA 8,Proses
+024,Pengadaan toilet Fasprod Lebak,048.SPKPJ/DAN.01.01/PLNEI010000/2026,30 Septemebr 2026,497413800.0,CV Nessa Teknik,Done,Done,,Selesai
+025,Penyediaan dan Pengadaan Biomassa Woodchip untuk PLTU Tenayan,049.SPKPJ/DAN.01.01/PLNEI010000/2026,01 Oktober 2026,469000000.0,PT Cakra Indo Pratama,,menunggu revisi surat penawaran dan ttd dokumen BA oleh mitra,Tenayan,Proses

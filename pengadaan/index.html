@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitoring Pengadaan PT PLN EPI Investasi 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+.pg { background:#0e1a28; color:#e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; padding: 28px 24px 48px; max-width: 1200px; margin: 0 auto; line-height: 1.45; min-height: 100vh; }
+.pg .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:1px solid #1f3349; padding-bottom:16px; }
+.pg h1 { margin:0; font-size: 24px; font-weight: 650; letter-spacing: -.01em; }
+.pg .tag { font-size: 12px; color:#2dd4bf; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 6px; }
+.pg .filters { display:flex; gap:10px; flex-wrap:wrap; font-size: 13px; color:#8ea3b8; }
+.pg select { background:#15263a; color:#e2e8f0; border:1px solid #2a4260; border-radius: 6px; padding: 7px 10px; font: inherit; }
+.pg .kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:12px; margin: 20px 0; }
+.pg .kpi { background:#132338; border:1px solid #1f3349; border-radius:10px; padding:14px 16px; }
+.pg .kpi .k { font-size: 12px; color:#8ea3b8; text-transform: uppercase; letter-spacing:.08em; }
+.pg .kpi .v { font-size: 28px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; color:#f8fafc; }
+.pg .kpi .v.teal { color:#2dd4bf; }
+.pg .kpi .v.amber { color:#f59e0b; }
+.pg .kpi .n { font-size: 12px; color:#64748b; margin-top: 2px; }
+.pg .grid3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:16px; }
+@media (max-width: 900px) { .pg .grid3 { grid-template-columns: 1fr; } }
+.pg .card { background:#132338; border:1px solid #1f3349; border-radius:10px; padding:16px; }
+.pg .card h2 { font-size: 14px; margin: 0 0 4px; font-weight: 600; color:#cbd5e1; }
+.pg .card .sub { font-size: 12px; color:#64748b; margin-bottom: 10px; }
+.pg .chart { width:100%; min-height: 200px; }
+.pg .legend { display:flex; flex-wrap:wrap; gap:10px 14px; font-size:12px; color:#94a3b8; margin-top:8px; }
+.pg .legend span i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.pg .tablewrap { overflow-x:auto; background:#132338; border:1px solid #1f3349; border-radius:10px; margin-top: 16px; }
+.pg table { width:100%; border-collapse: collapse; font-size: 13px; }
+.pg th, .pg td { text-align:left; padding: 9px 10px; border-bottom: 1px solid #1f3349; vertical-align: top; }
+.pg th { color:#8ea3b8; font-weight: 600; background:#101f32; position: sticky; top: 0; }
+.pg td.num, .pg th.num { text-align:right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg .pill { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.pg .p-selesai { background:#0f3d36; color:#5eead4; }
+.pg .p-proses { background:#3b2a0c; color:#fbbf24; }
+.pg .p-belum { background:#1e293b; color:#94a3b8; }
+.pg .foot { font-size: 12px; color:#64748b; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="top">
+    <div>
+      <div class="tag">Monitoring pengadaan 2026</div>
+      <h1>PT PLN EPI Investasi</h1>
+    </div>
+    <div class="filters">
+      <label>Metode <select id="pg-metode">
+        <option value="">Semua</option><option>Tender Terbatas</option><option>Pengadaan Langsung</option><option>Penunjukan Langsung</option>
+      </select></label>
+      <label>Status <select id="pg-stage">
+        <option value="">Semua</option><option>Selesai</option><option>Proses</option><option>Belum jelas</option>
+      </select></label>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">Pengadaan</div><div class="v"><span data-draw="k-jumlah">—</span></div><div class="n">No BA tercatat</div></div>
+    <div class="kpi"><div class="k">Total RAB</div><div class="v teal"><span data-draw="k-rab">—</span></div><div class="n">Nilai RAB, Rp</div></div>
+    <div class="kpi"><div class="k">Total nilai kontrak</div><div class="v amber"><span data-draw="k-kontrak">—</span></div><div class="n">Jumlah semua baris kontrak, Rp</div></div>
+    <div class="kpi"><div class="k">Mitra</div><div class="v"><span data-draw="k-mitra">—</span></div><div class="n">Penyedia unik</div></div>
+    <div class="kpi"><div class="k">Selesai</div><div class="v"><span data-draw="k-selesai">—</span></div><div class="n">Keterangan Done</div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h2>Tahap pengadaan</h2>
+      <div class="sub">Jumlah pengadaan per status, mengikuti filter metode.</div>
+      <div class="chart" data-draw="stage-chart" role="img" aria-label="Diagram batang jumlah pengadaan per tahap"></div>
+    </div>
+    <div class="card">
+      <h2>Komposisi metode</h2>
+      <div class="sub">Porsi pengadaan per metode.</div>
+      <div class="chart" data-draw="metode-donut" role="img" aria-label="Diagram donat metode pengadaan"></div>
+      <div class="legend" data-draw="metode-legend"></div>
+    </div>
+    <div class="card">
+      <h2>Nilai kontrak per mitra</h2>
+      <div class="sub">Sepuluh mitra dengan nilai kontrak terbesar.</div>
+      <div class="chart" data-draw="mitra-chart" role="img" aria-label="Diagram batang nilai kontrak per mitra"></div>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>No BA</th><th>Nama pengadaan</th><th>Metode</th><th class="num">RAB (Rp)</th><th>Tanggal pengajuan</th><th>Status</th><th>Keterangan</th>
+      </tr></thead>
+      <tbody data-draw="pg-rows"></tbody>
+    </table>
+  </div>
+  <div class="foot">Menampilkan <span data-draw="pg-count">—</span> pengadaan. Status diturunkan dari kolom Keterangan: "Done" = Selesai; kata menunggu, masih, belum, atau revisi = Proses; lainnya = Belum jelas.</div>
+</div>
+
+<script src="shim.js"></script>
+<script>
+dash.calc('kpi', {
+  inputs: ['pengadaan', 'kontrak'],
+  title: 'Ringkasan pengadaan',
+  description: 'Jumlah pengadaan, total RAB, total nilai kontrak, jumlah mitra, dan jumlah selesai.',
+  fn: (p, k) => {
+    const n = (v) => Number(v) || 0;
+    return [
+      { metric: 'jumlah', value: p.length },
+      { metric: 'rab', value: p.reduce((a, r) => a + n(r.rab), 0) },
+      { metric: 'kontrak', value: k.reduce((a, r) => a + n(r.nilai_kontrak), 0) },
+      { metric: 'mitra', value: new Set(k.map((r) => (r.mitra || '').trim()).filter(Boolean)).size },
+      { metric: 'selesai', value: p.filter((r) => r.stage === 'Selesai').length }
+    ];
+  }
+});
+
+dash.calc('mitra', {
+  inputs: ['kontrak'],
+  title: 'Nilai kontrak per mitra',
+  description: 'Jumlah nilai kontrak per mitra, diurutkan dari terbesar.',
+  fn: (k) => {
+    const m = new Map();
+    k.forEach((r) => {
+      const key = (r.mitra || '—').trim();
+      m.set(key, (m.get(key) || 0) + (Number(r.nilai_kontrak) || 0));
+    });
+    return [...m].map(([mitra, nilai]) => ({ mitra, nilai })).sort((a, b) => b.nilai - a.nilai);
+  }
+});
+
+const PG = {
+  nf: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }),
+  rp(v) {
+    if (Math.abs(v) >= 1e12) return 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(v / 1e12) + ' T';
+    if (Math.abs(v) >= 1e9) return 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(v / 1e9) + ' M';
+    return 'Rp ' + this.nf.format(v);
+  },
+  metodeColor: { 'Tender Terbatas': '#2dd4bf', 'Pengadaan Langsung': '#f59e0b', 'Penunjukan Langsung': '#a78bfa', '': '#64748b' }
+};
+
+function pgKpi(m) {
+  const r = dash.data('kpi');
+  if (r.status !== 'ok') return null;
+  const row = r.data.find((x) => x.metric === m);
+  return row ? Number(row.value) || 0 : 0;
+}
+dash.draw('k-jumlah', (el) => { const v = pgKpi('jumlah'); el.textContent = v === null ? '—' : PG.nf.format(v); });
+dash.draw('k-rab', (el) => { const v = pgKpi('rab'); el.textContent = v === null ? '—' : PG.rp(v); });
+dash.draw('k-kontrak', (el) => { const v = pgKpi('kontrak'); el.textContent = v === null ? '—' : PG.rp(v); });
+dash.draw('k-mitra', (el) => { const v = pgKpi('mitra'); el.textContent = v === null ? '—' : PG.nf.format(v); });
+dash.draw('k-selesai', (el) => { const v = pgKpi('selesai'); el.textContent = v === null ? '—' : PG.nf.format(v); });
+
+function pgRows() {
+  const d = dash.data('pengadaan');
+  if (d.status !== 'ok') return null;
+  const metode = document.getElementById('pg-metode').value;
+  const stage = document.getElementById('pg-stage').value;
+  return d.data.filter((r) => (!metode || r.metode === metode) && (!stage || r.stage === stage));
+}
+
+function pgRefresh() { ['pg-rows', 'pg-count', 'stage-chart', 'metode-donut', 'metode-legend'].forEach((n) => dash.draw(n)); }
+document.getElementById('pg-metode').addEventListener('change', pgRefresh);
+document.getElementById('pg-stage').addEventListener('change', pgRefresh);
+
+dash.draw('pg-count', (el) => { const r = pgRows(); el.textContent = r ? PG.nf.format(r.length) : '—'; });
+
+dash.draw('pg-rows', (tb) => {
+  const r = pgRows();
+  if (!r) { tb.replaceChildren(); return; }
+  const pill = { Selesai: 'p-selesai', Proses: 'p-proses' };
+  tb.replaceChildren(...r.map((x) => {
+    const tr = document.createElement('tr');
+    const cells = [x.no_ba, x.nama, x.metode || '—', PG.nf.format(Number(x.rab) || 0), x.tanggal_pengajuan || '—'];
+    cells.forEach((c, i) => {
+      const td = document.createElement('td');
+      if (i === 3) td.className = 'num';
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    const st = document.createElement('td');
+    const span = document.createElement('span');
+    span.className = 'pill ' + (pill[x.stage] || 'p-belum');
+    span.textContent = x.stage;
+    st.appendChild(span);
+    tr.appendChild(st);
+    const kt = document.createElement('td');
+    kt.textContent = x.keterangan || '—';
+    tr.appendChild(kt);
+    return tr;
+  }));
+});
+
+dash.draw('stage-chart', (el) => {
+  const r = pgRows();
+  if (!r) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  const order = ['Selesai', 'Proses', 'Belum jelas'];
+  const data = order.map((s) => ({ stage: s, n: r.filter((x) => x.stage === s).length }));
+  const w = el.clientWidth || 360, rowH = 44, m = { t: 6, r: 40, b: 6, l: 96 };
+  const h = data.length * rowH + m.t + m.b;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%');
+  const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n) || 1]).range([m.l, w - m.r]);
+  const color = { Selesai: '#2dd4bf', Proses: '#f59e0b', 'Belum jelas': '#64748b' };
+  svg.selectAll('rect').data(data).join('rect')
+    .attr('x', m.l).attr('y', (d, i) => m.t + i * rowH + 8).attr('height', rowH - 18)
+    .attr('width', (d) => Math.max(0, x(d.n) - m.l)).attr('fill', (d) => color[d.stage]).attr('rx', 4);
+  svg.selectAll('text.l').data(data).join('text').attr('x', 0).attr('y', (d, i) => m.t + i * rowH + rowH / 2 + 4)
+    .style('font-size', '12px').style('fill', '#94a3b8').text((d) => d.stage);
+  svg.selectAll('text.v').data(data).join('text').attr('x', (d) => x(d.n) + 6).attr('y', (d, i) => m.t + i * rowH + rowH / 2 + 4)
+    .style('font-size', '13px').style('fill', '#e2e8f0').text((d) => d.n);
+});
+
+dash.draw('metode-donut', (el) => {
+  const r = pgRows();
+  if (!r) { el.textContent = '—'; return; }
+  el.replaceChildren();
+  const groups = d3.rollups(r, (v) => v.length, (x) => x.metode || '');
+  const w = el.clientWidth || 260, h = 200, rad = Math.min(w, h) / 2 - 8;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%');
+  const g = svg.append('g').attr('transform', `translate(${w / 2},${h / 2})`);
+  const pie = d3.pie().value((d) => d[1]).sort(null)(groups);
+  const arc = d3.arc().innerRadius(rad * 0.58).outerRadius(rad);
+  g.selectAll('path').data(pie).join('path').attr('d', arc)
+    .attr('fill', (d) => PG.metodeColor[d.data[0]] || '#64748b').attr('stroke', '#132338').attr('stroke-width', 2);
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').style('font-size', '22px').style('fill', '#f8fafc').text(r.length);
+});
+
+dash.draw('metode-legend', (el) => {
+  const r = pgRows();
+  if (!r) { el.textContent = ''; return; }
+  el.replaceChildren(...d3.rollups(r, (v) => v.length, (x) => x.metode || '').map(([m, n]) => {
+    const s = document.createElement('span');
+    const i = document.createElement('i');
+    i.style.background = PG.metodeColor[m] || '#64748b';
+    s.appendChild(i);
+    s.appendChild(document.createTextNode((m || '(kosong)') + ': ' + n));
+    return s;
+  }));
+});
+
+dash.draw('mitra-chart', (el) => {
+  const d = dash.data('mitra');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.replaceChildren();
+  const rows = d.data.slice(0, 10);
+  const w = el.clientWidth || 360, rowH = 30, m = { t: 4, r: 70, b: 4, l: 140 };
+  const h = rows.length * rowH + m.t + m.b;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('width', '100%');
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => Number(r.nilai) || 0) || 1]).range([m.l, w - m.r]);
+  svg.selectAll('rect').data(rows).join('rect')
+    .attr('x', m.l).attr('y', (r, i) => m.t + i * rowH + 6).attr('height', rowH - 12)
+    .attr('width', (r) => Math.max(0, x(Number(r.nilai) || 0) - m.l)).attr('fill', '#2dd4bf').attr('rx', 3);
+  svg.selectAll('text.l').data(rows).join('text').attr('x', m.l - 8).attr('y', (r, i) => m.t + i * rowH + rowH / 2 + 4)
+    .attr('text-anchor', 'end').style('font-size', '11px').style('fill', '#94a3b8').text((r) => r.mitra.length > 24 ? r.mitra.slice(0, 23) + '…' : r.mitra);
+  svg.selectAll('text.v').data(rows).join('text').attr('x', (r) => x(Number(r.nilai) || 0) + 6).attr('y', (r, i) => m.t + i * rowH + rowH / 2 + 4)
+    .style('font-size', '11px').style('fill', '#e2e8f0').text((r) => PG.rp(Number(r.nilai) || 0));
+});
+
+dash.draw('pg-rows');
+</script>
+</body>
+</html>
