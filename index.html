@@ -320,6 +320,15 @@ body { color: var(--ink); }
 .themes .th-btn { padding: 3px 10px 3px 4px; }
 .card, .bm .panel { transition: box-shadow .2s, transform .2s; }
 .card:hover, .bm .panel:hover { box-shadow: 0 2px 4px rgba(43,29,18,.06), 0 24px 44px -26px rgba(91,58,30,.55) !important; }
+
+/* tema: pindah ke sidebar, bentuk ikon saja */
+.sidebar .themes { gap:8px; padding: 2px 6px 4px; flex-wrap:wrap; }
+.sidebar .th-btn { padding:0; width:28px; height:28px; border-radius:50%; justify-content:center; border:none; background:transparent; box-shadow:none; }
+.sidebar .th-btn span { display:none; }
+.sidebar .th-btn i { width:24px; height:24px; border:2px solid rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.sidebar .th-btn.on { box-shadow: 0 0 0 2px var(--leaf) inset, 0 0 0 2px var(--leaf); }
+.sidebar .th-btn:hover { transform: scale(1.08); }
+.sidebar .th-btn { transition: transform .15s; }
 </style>
 <script>(function(){var t=localStorage.getItem("bm-theme");document.documentElement.dataset.theme=["sawdust","hutan","biogas","bara","daun"].indexOf(t)>-1?t:"sawdust";})();function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}</script>
 <style>:root { --page:#f7f1e6;--card1:#fffdf8;--card2:#f8f0e1;--card3:#fbf6ec;--ink:#2b1d12;--ink2:#5c4632;--mute:#8a7258;--mute2:#bda984;--line:#e6d8c0;--line2:#d6c7ac;--line3:#efe4d2;--th:#f3e9d6;--hover:#f8efdf;--side1:#2b1d12;--side2:#1f150c;--sideText:#e6d6b8;--sideActive:#f1f9e4;--bark:#5b3a1e;--bark2:#8b5e34;--bark3:#3b2412;--moss:#4d7c3a;--moss2:#3b5f2b;--moss3:#3f7d3a;--moss4:#2f5d2a;--leaf:#8fbc5a;--leaf2:#a3c96b;--sand:#d9b98a;--sand2:#c08a4e;--sand3:#e8c99a;--ember:#b45309;--gold:#d9a441;--rust:#a8432a;--hero1:#2b1d12;--hero2:#5b3a1e;--hero3:#4d7c3a;--heroText:#fbf3e4;--heroSub:#ecdcc0;--hiText:#e3f3cc; color-scheme: light; }
@@ -360,6 +369,8 @@ body { color: var(--ink); }
     <div class="logo-card"><img src="pengadaan/logo-pei.png" alt="PLN EPI Investasi"></div>
     <div><b>PLN EPI Investasi</b><small>Monitoring Biomassa &amp; Pengadaan</small></div>
   </div>
+  <div class="navlabel">Tema</div>
+  <div class="themes" id="themes"><button type="button" class="th-btn" data-theme="sawdust" title="Sawdust"><i></i><span>Sawdust</span></button><button type="button" class="th-btn" data-theme="hutan" title="Hutan"><i></i><span>Hutan</span></button><button type="button" class="th-btn" data-theme="biogas" title="Biogas"><i></i><span>Biogas</span></button><button type="button" class="th-btn" data-theme="bara" title="Bara"><i></i><span>Bara</span></button><button type="button" class="th-btn" data-theme="daun" title="Daun Pagi"><i></i><span>Daun Pagi</span></button></div>
   <div class="navlabel">Ringkasan</div>
   <a class="navitem" href="#ringkasan" data-nav="ringkasan">Ringkasan keseluruhan</a>
   <div class="navlabel">Pengadaan PEI 2026</div>
@@ -400,7 +411,7 @@ body { color: var(--ink); }
       </label>
       <div class="search pe-only"><input id="f-q" type="search" placeholder="Cari no BA, nama, mitra…" aria-label="Cari pengadaan"></div>
       <button class="btn pe-only" id="btn-reset" type="button">Reset</button>
-      <div class="themes" id="themes"><button type="button" class="th-btn" data-theme="sawdust" title="Sawdust"><i></i><span>Sawdust</span></button><button type="button" class="th-btn" data-theme="hutan" title="Hutan"><i></i><span>Hutan</span></button><button type="button" class="th-btn" data-theme="biogas" title="Biogas"><i></i><span>Biogas</span></button><button type="button" class="th-btn" data-theme="bara" title="Bara"><i></i><span>Bara</span></button><button type="button" class="th-btn" data-theme="daun" title="Daun Pagi"><i></i><span>Daun Pagi</span></button></div>
+      
       <button class="btn" id="logout" type="button">Keluar</button>
     </div>
   </header>
