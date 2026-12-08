@@ -60,6 +60,45 @@
 .bm .kpi.hi .k, .bm .kpi.hi .n { color: #e3f3cc !important; }
 .bm .panel { box-shadow: 0 1px 2px rgba(43,29,18,.05), 0 18px 36px -24px rgba(91,58,30,.45); }
 .bm h2 { color:#2b1d12; }
+
+.bm-modal { position: fixed; inset: 0; z-index: 200; background: rgba(43,29,18,.5); backdrop-filter: blur(4px); display:grid; place-items:center; padding: 24px; font-family: "Inter Variable", Inter, system-ui, sans-serif; }
+.bm-modal[hidden] { display:none; }
+.bm-mbox { width: min(980px, 100%); max-height: calc(100vh - 48px); display:flex; flex-direction:column; border-radius: 20px; background: linear-gradient(160deg, #fffdf8, #f8f0e1); border: 1px solid #e6d8c0; box-shadow: 0 30px 80px -20px rgba(43,29,18,.6); animation: bmPop .22s cubic-bezier(.2,.8,.2,1); color:#2b1d12; }
+@keyframes bmPop { from { opacity:0; transform: translateY(12px) scale(.98); } to { opacity:1; transform:none; } }
+.bm-mhead { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding: 22px 26px 16px; border-bottom: 1px solid #e6d8c0; }
+.bm-mhead h3 { margin:0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.bm-mhead p { margin: 4px 0 0; font-size: 13px; color: #8a7258; }
+.bm-x { width:34px; height:34px; border-radius: 10px; border:1px solid #d6c7ac; background:#fffdf8; font-size: 20px; line-height:1; cursor:pointer; color:#2b1d12; flex-shrink:0; }
+.bm-x:hover { border-color:#4d7c3a; color:#3b5f2b; }
+.bm-mbody { padding: 18px 26px 26px; overflow:auto; }
+.bm-chips { display:flex; flex-wrap:wrap; gap:10px; margin-bottom: 16px; }
+.bm-chip { border:1px solid #e6d8c0; background:#fbf6ec; border-radius: 12px; padding: 9px 13px; min-width: 130px; }
+.bm-chip span { display:block; font-size: 11.5px; text-transform: uppercase; letter-spacing:.06em; color:#8a7258; }
+.bm-chip b { display:block; font-size: 18px; margin-top: 2px; font-weight: 700; color:#2b1d12; }
+.bm-chip.hi { background: linear-gradient(135deg, #4d7c3a, #3b5f2b); border-color: transparent; }
+.bm-chip.hi span { color:#e3f3cc; } .bm-chip.hi b { color:#fff; }
+.bm-dl { display:grid; grid-template-columns: 200px 1fr; border:1px solid #e6d8c0; border-radius: 12px; overflow:hidden; font-size: 14px; margin-bottom: 16px; }
+.bm-dl div { padding: 10px 14px; border-bottom: 1px solid #efe4d2; }
+.bm-dl div:nth-child(odd) { color:#8a7258; background:#fbf6ec; }
+.bm-dl div:nth-last-child(-n+2) { border-bottom: 0; }
+.bm-sec { font-size: 12.5px; text-transform: uppercase; letter-spacing:.08em; color:#5c4632; margin: 14px 0 8px; font-weight: 650; }
+.bm-tw { overflow:auto; max-height: 52vh; border:1px solid #e6d8c0; border-radius: 12px; }
+.bm-tbl { width:100%; border-collapse: collapse; font-size: 13.5px; }
+.bm-tbl th, .bm-tbl td { padding: 9px 12px; border-bottom: 1px solid #efe4d2; text-align:left; vertical-align: top; }
+.bm-tbl th { background:#f3e9d6; position: sticky; top:0; font-size: 11.5px; text-transform: uppercase; letter-spacing:.05em; color:#8a7258; }
+.bm-tbl td.num, .bm-tbl th.num { text-align:right; white-space: nowrap; }
+.bm-tbl tr:last-child td { border-bottom: 0; }
+.bm-empty { text-align:center; color:#8a7258; padding: 24px; }
+#bmTip { position: fixed; z-index: 210; pointer-events:none; max-width: 280px; background:#2b1d12; color:#fbf3e4; border-radius: 12px; padding: 10px 13px; font-family: "Inter Variable", Inter, system-ui, sans-serif; font-size: 12.5px; line-height: 1.5; box-shadow: 0 16px 40px -12px rgba(43,29,18,.6); }
+#bmTip[hidden] { display:none; }
+#bmTip b { color:#e8c99a; font-weight:600; }
+#bmTip .r { display:flex; justify-content:space-between; gap:14px; color:#d9c8a8; }
+#bmTip .r span:last-child { color:#fff; font-variant-numeric: tabular-nums; }
+.bm [data-draw="mitra-rows"] tr, .bm [data-draw="pj-rows"] tr { cursor: pointer; }
+.bm [data-draw="mitra-rows"] tr:hover td, .bm [data-draw="pj-rows"] tr:hover td { background:#f8efdf; }
+.bm .kpi { cursor: pointer; }
+.bm .kpi:hover { border-color:#4d7c3a; }
+.bm svg rect { cursor: pointer; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 </head>
@@ -168,6 +207,14 @@
   <p class="foot">Data dari Google Sheet monitoring biomassa. Angka sudah termasuk truk yang diterima PLTU.</p>
 </div>
 </div>
+
+<div class="bm-modal" id="bmModal" hidden>
+  <div class="bm-mbox" role="dialog" aria-modal="true" aria-labelledby="bmT">
+    <div class="bm-mhead"><div><h3 id="bmT"></h3><p id="bmS"></p></div><button class="bm-x" id="bmX" type="button" aria-label="Tutup">×</button></div>
+    <div class="bm-mbody" id="bmB"></div>
+  </div>
+</div>
+<div id="bmTip" hidden></div>
 
 <script src="shim.js"></script>
 <script>
@@ -350,6 +397,133 @@ dash.draw('pj-rows', (tb) => {
 </script>
 <script>
 dash.setLink('bulanan');
+</script>
+<script>
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const modal = $('bmModal'), mT = $('bmT'), mS = $('bmS'), mB = $('bmB'), tip = $('bmTip');
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const n = (v) => BM.nf.format(bmNum(v));
+  const pc = (v) => BM.pct.format(Number(v) || 0);
+  const rows = (id) => (dash.data(id).data || []);
+  const LBL = { no: 'No', nama: 'Nama pengadaan', penyedia: 'Mitra', nilai_rab: 'RAB (Rp)', nilai_kontrak: 'Nilai kontrak (Rp)', dokumen: 'Dokumen', keterangan: 'Keterangan',
+    no_pj: 'No PJ', mitra: 'Mitra', volume_ton: 'Volume (ton)', kalori: 'Kalori', tanggal_kontrak: 'Tanggal kontrak', pltu: 'PLTU',
+    tanggal: 'Tanggal', target_kg: 'Target (kg)', realisasi_kg: 'Realisasi (kg)', target_kum: 'Target kumulatif (kg)', realisasi_kum: 'Realisasi kumulatif (kg)',
+    sheet: 'Bulan', label: 'Bulan', delivery_order_kg: 'Delivery order (kg)', truk: 'Truk', pct: 'Capaian' };
+  const NUMKEY = /kg|kum|nilai|volume|kalori|rab|truk|target|realisasi|delivery/i;
+
+  function open(title, sub, html) { mT.textContent = title; mS.textContent = sub || ''; mB.innerHTML = html; modal.hidden = false; document.body.style.overflow = 'hidden'; mB.scrollTop = 0; }
+  function close() { modal.hidden = true; document.body.style.overflow = ''; }
+  $('bmX').addEventListener('click', close);
+  modal.addEventListener('mousedown', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  const chips = (items) => '<div class="bm-chips">' + items.map(([k, v, hi]) => `<div class="bm-chip${hi ? ' hi' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('') + '</div>';
+  const dlist = (obj, skip = []) => '<div class="bm-dl">' + Object.entries(obj).filter(([k]) => !skip.includes(k)).map(([k, v]) => {
+    const val = NUMKEY.test(k) && v !== '' && !isNaN(Number(v)) ? n(v) : (v === '' || v == null ? '—' : v);
+    return `<div>${esc(LBL[k] || k)}</div><div>${esc(val)}</div>`;
+  }).join('') + '</div>';
+  const table = (cols, data, empty) => {
+    if (!data.length) return `<div class="bm-empty">${esc(empty || 'Tidak ada data.')}</div>`;
+    return '<div class="bm-tw"><table class="bm-tbl"><thead><tr>' + cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('') + '</tr></thead><tbody>' +
+      data.map((r) => '<tr>' + cols.map((c) => `<td class="${c.num ? 'num' : ''}">${esc(c.f(r))}</td>`).join('') + '</tr>').join('') + '</tbody></table></div>';
+  };
+  const totalOf = (metric) => { const t = rows('tot'); const r = t.find((x) => x.metric === metric); return r ? Number(r.value) || 0 : 0; };
+
+  function openKpi() {
+    const m = rows('bulanan');
+    open('Ringkasan biomassa', 'Sep 2025 – Sep 2026. Angka dari sheet Total dan rincian per bulan.', chips([
+      ['Target (kg)', n(totalOf('target'))], ['Delivery order (kg)', n(totalOf('do'))], ['Realisasi (kg)', n(totalOf('realisasi'))], ['Capaian', pc(totalOf('pct')), true], ['Truk tercatat', n(totalOf('truk'))]
+    ]) + '<div class="bm-sec">Rincian per bulan</div>' + table([
+      { h: 'Bulan', f: (r) => r.label }, { h: 'Target (kg)', f: (r) => n(r.target_kg), num: true }, { h: 'Delivery order', f: (r) => n(r.delivery_order_kg), num: true },
+      { h: 'Realisasi (kg)', f: (r) => n(r.realisasi_kg), num: true }, { h: 'Capaian', f: (r) => pc(r.pct), num: true }, { h: 'Truk', f: (r) => n(r.truk), num: true }
+    ], m, 'Belum ada data bulanan.'));
+  }
+
+  function openMonth(label) {
+    const r = rows('bulanan').find((x) => x.label === label);
+    if (!r) return;
+    const days = rows('harian').filter((x) => x.sheet === label);
+    open(label, 'Ringkasan bulan ini dan rincian harian.', chips([
+      ['Target (kg)', n(r.target_kg)], ['Delivery order (kg)', n(r.delivery_order_kg)], ['Realisasi (kg)', n(r.realisasi_kg)], ['Capaian', pc(r.pct), true], ['Truk', n(r.truk)]
+    ]) + '<div class="bm-sec">Harian</div>' + table([
+      { h: 'Tanggal', f: (x) => x.tanggal }, { h: 'Target (kg)', f: (x) => n(x.target_kg), num: true }, { h: 'Realisasi (kg)', f: (x) => n(x.realisasi_kg), num: true },
+      { h: 'Realisasi kumulatif', f: (x) => n(x.realisasi_kum), num: true }
+    ], days, 'Belum ada rincian harian untuk bulan ini.'));
+  }
+
+  function openDay(x) {
+    const sel = x.target_kg ? Number(x.realisasi_kg || 0) - Number(x.target_kg || 0) : 0;
+    open('Tanggal ' + x.tanggal, x.sheet || '', chips([
+      ['Target (kg)', n(x.target_kg)], ['Realisasi (kg)', n(x.realisasi_kg), true], ['Selisih (kg)', (sel >= 0 ? '+' : '') + n(sel)]
+    ]) + dlist(x, ['sheet', 'date']));
+  }
+
+  function openMitra(name) {
+    const list = rows('pj').filter((r) => (r.mitra || '').trim() === String(name).trim());
+    const vol = list.reduce((a, r) => a + (Number(r.volume_ton) || 0), 0);
+    open('Mitra: ' + name, 'Daftar PJ pengadaan untuk mitra ini.', chips([
+      ['Jumlah PJ', n(list.length)], ['Total volume (ton)', n(vol), true]
+    ]) + table([
+      { h: 'No PJ', f: (r) => r.no_pj }, { h: 'Nama pengadaan', f: (r) => r.nama }, { h: 'Volume (ton)', f: (r) => n(r.volume_ton), num: true }, { h: 'Kalori', f: (r) => n(r.kalori), num: true }
+    ], list, 'Belum ada PJ untuk mitra ini.'));
+  }
+
+  function openMitraRow(key) {
+    const r = rows('mitra').find((x) => String(x.no) === String(key));
+    if (!r) return;
+    open('Pengadaan ' + r.no, r.nama || '', dlist(r));
+  }
+
+  function openPjRow(key) {
+    const r = rows('pj').find((x) => String(x.no_pj) === String(key));
+    if (!r) return;
+    open('PJ ' + (r.no_pj || ''), r.nama || '', dlist(r));
+  }
+
+  // klik
+  document.addEventListener('click', (e) => {
+    const kpi = e.target.closest('.bm .kpi');
+    if (kpi) { openKpi(); return; }
+    const chart = e.target.closest('[data-draw]');
+    if (chart && e.target.tagName === 'rect') {
+      const d = chart.dataset.draw;
+      if (d === 'bulanan-chart') { const row = e.target.parentNode.__data__; if (row && row.label) openMonth(row.label); return; }
+      if (d === 'harian-chart') { const row = e.target.__data__; if (row && row.tanggal) openDay(row); return; }
+      if (d === 'mitra-chart') { const row = e.target.__data__; if (row && row.mitra !== undefined) openMitra(row.mitra); return; }
+    }
+    const tr = e.target.closest('tr[data-key]');
+    if (tr) {
+      const host = tr.closest('[data-draw]');
+      if (host && host.dataset.draw === 'mitra-rows') openMitraRow(tr.dataset.key);
+      if (host && host.dataset.draw === 'pj-rows') openPjRow(tr.dataset.key);
+    }
+  });
+
+  // tooltip
+  const tipFor = (d, host) => {
+    if (host === 'bulanan-chart') return `<b>${esc(d.label)}</b><div class="r"><span>Target</span><span>${n(d.target_kg)} kg</span></div><div class="r"><span>Realisasi</span><span>${n(d.realisasi_kg)} kg</span></div><div class="r"><span>Capaian</span><span>${pc(d.pct)}</span></div><div class="r"><span>Truk</span><span>${n(d.truk)}</span></div><div style="margin-top:6px;color:#bda984;font-size:11px">Klik untuk rincian harian</div>`;
+    if (host === 'harian-chart') return `<b>${esc(d.tanggal)}</b><div class="r"><span>Target</span><span>${n(d.target_kg)} kg</span></div><div class="r"><span>Realisasi</span><span>${n(d.realisasi_kg)} kg</span></div><div style="margin-top:6px;color:#bda984;font-size:11px">Klik untuk detail</div>`;
+    if (host === 'mitra-chart') return `<b>${esc(d.mitra)}</b><div class="r"><span>Volume</span><span>${n(d.volume)} ton</span></div><div style="margin-top:6px;color:#bda984;font-size:11px">Klik untuk daftar PJ</div>`;
+    return null;
+  };
+  const showAt = (e, html) => { tip.innerHTML = html; tip.hidden = false; move(e); };
+  const move = (e) => { const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 16, y = e.clientY + 16; if (x + w > innerWidth - 8) x = e.clientX - w - 16; if (y + h > innerHeight - 8) y = e.clientY - h - 16; tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px'; };
+  document.addEventListener('mousemove', (e) => {
+    if (tip.hidden) return;
+    move(e);
+  });
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.tagName !== 'rect') return;
+    const host = e.target.closest('[data-draw]'); if (!host) return;
+    const d = host.dataset.draw === 'bulanan-chart' ? e.target.parentNode.__data__ : e.target.__data__;
+    if (!d) return;
+    const html = tipFor(d, host.dataset.draw);
+    if (html) showAt(e, html);
+  });
+  document.addEventListener('mouseout', (e) => { if (e.target.tagName === 'rect') tip.hidden = true; });
+})();
 </script>
 </body>
 </html>
