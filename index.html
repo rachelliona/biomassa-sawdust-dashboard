@@ -742,11 +742,11 @@ async function checkLogin(userId, password) {
   const a = accounts.find((x) => x.id.toLowerCase() === userId.trim().toLowerCase());
   if (!a || !password) return null;
   const ok = isHash(a.secret) ? (await hashPassword(a.id, password)) === a.secret.toLowerCase() : password === a.secret;
-  const isSuper = a.role === 'superadmin' || a.role === 'admin';
-  return ok ? { id: a.id, nama: a.nama, role: isSuper ? 'superadmin' : 'guest' } : null;
+  const level = a.role === 'superadmin' ? 'super' : a.role === 'admin' ? 'admin' : 'guest';
+  return ok ? { id: a.id, nama: a.nama, role: level } : null;
 }
 function showGate(show) { $('#gate').hidden = !show; }
-function applyRole(role) { document.body.dataset.role = role === 'superadmin' ? 'superadmin' : 'guest'; }
+function applyRole(role) { document.body.dataset.role = ['super', 'admin'].includes(role) ? role : 'guest'; }
 function setLogoutLabel(nama) { $('#logout').textContent = nama ? 'Keluar (' + nama + ')' : 'Keluar'; }
 (function initAuth() {
   const saved = sessionStorage.getItem(SESSION_KEY);
