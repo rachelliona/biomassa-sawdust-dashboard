@@ -734,7 +734,7 @@ async function loadAccounts() {
   const nmH = headers.find((h) => /^nama$|name/i.test(h));
   if (!idH || !pwH) throw new Error('Kolom User ID dan Password tidak ditemukan. Kolom terbaca: ' + headers.join(', '));
   const roleH = headers.find((h) => /^role$|peran|akses/i.test(h));
-  AUTH_ACCOUNTS = rows.filter((r) => (r[idH] || '').trim()).map((r) => ({ id: r[idH].trim(), nama: (nmH && r[nmH]) || r[idH], role: roleH ? (r[roleH] || '').trim().toLowerCase() : '', secret: (r[pwH] || '').trim() }));
+  AUTH_ACCOUNTS = rows.filter((r) => (r[idH] || '').trim()).map((r) => ({ id: r[idH].trim(), nama: (nmH && r[nmH]) || r[idH], role: roleH ? (r[roleH] || '').trim().toLowerCase().replace(/\s+/g, '') : '', secret: (r[pwH] || '').trim() }));
   return AUTH_ACCOUNTS;
 }
 async function checkLogin(userId, password) {
@@ -742,7 +742,8 @@ async function checkLogin(userId, password) {
   const a = accounts.find((x) => x.id.toLowerCase() === userId.trim().toLowerCase());
   if (!a || !password) return null;
   const ok = isHash(a.secret) ? (await hashPassword(a.id, password)) === a.secret.toLowerCase() : password === a.secret;
-  return ok ? { id: a.id, nama: a.nama, role: a.role === 'superadmin' ? 'superadmin' : 'guest' } : null;
+  const isSuper = a.role === 'superadmin' || a.role === 'admin';
+  return ok ? { id: a.id, nama: a.nama, role: isSuper ? 'superadmin' : 'guest' } : null;
 }
 function showGate(show) { $('#gate').hidden = !show; }
 function applyRole(role) { document.body.dataset.role = role === 'superadmin' ? 'superadmin' : 'guest'; }
