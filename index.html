@@ -417,6 +417,11 @@ body, .bm, .bm h1, .bm h2, .ov-h, .card h2, .topbar h1, .bm-mhead h3, .mhead h3,
 .navlabel, .bm th, thead th { font-weight: 700 !important; }
 .ptab { font-weight: 700 !important; }
 .bm .chip b, .chip b, .bm-chip b { font-weight: 800 !important; }
+
+/* peran: superadmin (semua) dan guest (biomassa saja) */
+body[data-role="guest"] .role-sup { display: none !important; }
+.pltu-pick { display:inline-flex; align-items:center; gap:8px; margin-left: 12px; font-size: 14px; font-weight: 600; color: var(--mute); }
+.pltu-pick select { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card3); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -443,11 +448,11 @@ body, .bm, .bm h1, .bm h2, .ov-h, .card h2, .topbar h1, .bm-mhead h3, .mhead h3,
   </div>
   <div class="navlabel">Tema</div>
   <div class="themes" id="themes"><button type="button" class="th-btn" data-theme="sawdust" title="Sawdust"><i></i><span>Sawdust</span></button><button type="button" class="th-btn" data-theme="hutan" title="Hutan"><i></i><span>Hutan</span></button><button type="button" class="th-btn" data-theme="biogas" title="Biogas"><i></i><span>Biogas</span></button><button type="button" class="th-btn" data-theme="bara" title="Bara"><i></i><span>Bara</span></button><button type="button" class="th-btn" data-theme="daun" title="Daun Pagi"><i></i><span>Daun Pagi</span></button></div>
-  <div class="navlabel">Ringkasan</div>
-  <a class="navitem" href="#ringkasan" data-nav="ringkasan">Ringkasan keseluruhan</a>
-  <div class="navlabel">Pengadaan</div>
-  <a class="navitem" href="#pe-epi" data-nav="pe-epi">Pengadaan dengan EPI <span class="cnt" id="nav-count">—</span></a>
-  <a class="navitem" href="#pe-mitra" data-nav="pe-mitra">Pengadaan dengan Mitra</a>
+  <div class="navlabel role-sup">Ringkasan</div>
+  <a class="navitem role-sup" href="#ringkasan" data-nav="ringkasan">Ringkasan keseluruhan</a>
+  <div class="navlabel role-sup">Pengadaan</div>
+  <a class="navitem role-sup" href="#pe-epi" data-nav="pe-epi">Pengadaan dengan EPI <span class="cnt" id="nav-count">—</span></a>
+  <a class="navitem role-sup" href="#pe-mitra" data-nav="pe-mitra">Pengadaan dengan Mitra</a>
   <div class="navlabel">Biomassa</div>
   <a class="navitem" href="#pasokan" data-nav="pasokan">Pasokan</a>
   <div class="sideFoot">Sumber: sheet Monitoring Pengadaan Mitra, Daftar Pengadaan PEI 2026, dan Daftar PJ biomassa. Klik grafik, baris, atau kartu untuk detail.</div>
@@ -610,7 +615,7 @@ body, .bm, .bm h1, .bm h2, .ov-h, .card h2, .topbar h1, .bm-mhead h3, .mhead h3,
       </div>
       <div class="foot">Status dihitung dari kolom Keterangan (lihat info di Tahap pengadaan). Tanggal ditampilkan seperti di sumber bila tidak terbaca.</div>
     </section></div>
-<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
+<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><label class="pltu-pick">PLTU <select id="pltu-sel" aria-label="Pilih PLTU"><option value="suralaya-8">PLTU Suralaya 8</option></select></label><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
 <div class="bm view" data-group="pasokan" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
@@ -728,7 +733,8 @@ async function loadAccounts() {
   const pwH = headers.find((h) => /pass|sandi|hash/i.test(h));
   const nmH = headers.find((h) => /^nama$|name/i.test(h));
   if (!idH || !pwH) throw new Error('Kolom User ID dan Password tidak ditemukan. Kolom terbaca: ' + headers.join(', '));
-  AUTH_ACCOUNTS = rows.filter((r) => (r[idH] || '').trim()).map((r) => ({ id: r[idH].trim(), nama: (nmH && r[nmH]) || r[idH], secret: (r[pwH] || '').trim() }));
+  const roleH = headers.find((h) => /^role$|peran|akses/i.test(h));
+  AUTH_ACCOUNTS = rows.filter((r) => (r[idH] || '').trim()).map((r) => ({ id: r[idH].trim(), nama: (nmH && r[nmH]) || r[idH], role: roleH ? (r[roleH] || '').trim().toLowerCase() : '', secret: (r[pwH] || '').trim() }));
   return AUTH_ACCOUNTS;
 }
 async function checkLogin(userId, password) {
@@ -736,13 +742,14 @@ async function checkLogin(userId, password) {
   const a = accounts.find((x) => x.id.toLowerCase() === userId.trim().toLowerCase());
   if (!a || !password) return null;
   const ok = isHash(a.secret) ? (await hashPassword(a.id, password)) === a.secret.toLowerCase() : password === a.secret;
-  return ok ? { id: a.id, nama: a.nama } : null;
+  return ok ? { id: a.id, nama: a.nama, role: a.role === 'superadmin' ? 'superadmin' : 'guest' } : null;
 }
 function showGate(show) { $('#gate').hidden = !show; }
+function applyRole(role) { document.body.dataset.role = role === 'superadmin' ? 'superadmin' : 'guest'; }
 function setLogoutLabel(nama) { $('#logout').textContent = nama ? 'Keluar (' + nama + ')' : 'Keluar'; }
 (function initAuth() {
   const saved = sessionStorage.getItem(SESSION_KEY);
-  if (saved) { showGate(false); setLogoutLabel(JSON.parse(saved).nama); } else { showGate(true); }
+  if (saved) { const u = JSON.parse(saved); showGate(false); setLogoutLabel(u.nama); applyRole(u.role); } else { showGate(true); applyRole('guest'); }
 })();
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -753,6 +760,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
     if (!user) { err.textContent = 'User ID atau password salah.'; return; }
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
     setLogoutLabel(user.nama);
+    applyRole(user.role);
     $('#pwd').value = '';
     showGate(false);
   } catch (ex) {
@@ -1629,6 +1637,7 @@ dash.setLink('bulanan');
   function route() {
     let id = (location.hash || '').replace('#', '');
     if (!document.getElementById('v-' + id)) id = 'ringkasan';
+    if (document.body.dataset.role === 'guest' && id !== 'pasokan') { id = 'pasokan'; if (location.hash !== '#pasokan') history.replaceState(null, '', '#pasokan'); }
     if (id === 'pasokan') pTab = pTab || 'bulanan';
     document.querySelectorAll('.view').forEach((v) => { v.hidden = !(v.id === 'v-' + id || v.dataset.group === id); });
     applyPTab();
