@@ -422,6 +422,8 @@ body, .bm, .bm h1, .bm h2, .ov-h, .card h2, .topbar h1, .bm-mhead h3, .mhead h3,
 body[data-role="guest"] .role-sup { display: none !important; }
 .pltu-pick { display:inline-flex; align-items:center; gap:8px; margin-left: 12px; font-size: 14px; font-weight: 600; color: var(--mute); }
 .pltu-pick select { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card3); color: var(--ink); }
+
+.pltu-note { margin: 6px 0 0; font-size: 13px; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -615,7 +617,7 @@ body[data-role="guest"] .role-sup { display: none !important; }
       </div>
       <div class="foot">Status dihitung dari kolom Keterangan (lihat info di Tahap pengadaan). Tanggal ditampilkan seperti di sumber bila tidak terbaca.</div>
     </section></div>
-<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><label class="pltu-pick">PLTU <select id="pltu-sel" aria-label="Pilih PLTU"><option value="suralaya-8">PLTU Suralaya 8</option></select></label><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
+<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><label class="pltu-pick">PLTU <select id="pltu-sel" aria-label="Pilih PLTU"><option value="suralaya-8">PLTU Suralaya 8</option><option value="pltu2">PLTU2 (data belum dimasukkan)</option></select></label><p class="pltu-note" id="pltu-note" hidden>Data PLTU2 belum dimasukkan ke dashboard. Kirim file CSV-nya untuk menambahkannya.</p><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
 <div class="bm view" data-group="pasokan" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
@@ -1772,6 +1774,8 @@ function renderExtras(F, KF) {
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const cut = (s, n) => (s || '').length > n ? s.slice(0, n - 1) + '…' : (s || '');
 
+  const pltuSel = document.getElementById('pltu-sel'), pltuNote = document.getElementById('pltu-note');
+  if (pltuSel) pltuSel.addEventListener('change', () => { if (pltuNote) pltuNote.hidden = pltuSel.value === 'suralaya-8'; });
   Promise.all([
     d3.csv('data/monthly.csv'), d3.csv('data/harian.csv'), d3.csv('data/pj.csv'), d3.csv('data/pengadaan.csv')
   ]).then(([monthly, harian, pj, pengadaan]) => {
