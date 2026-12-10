@@ -424,6 +424,7 @@ body[data-role="guest"] .role-sup { display: none !important; }
 .pltu-pick select { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card3); color: var(--ink); }
 
 .pltu-note { margin: 6px 0 0; font-size: 13px; color: var(--mute); }
+.pltu-note { display:none; }
 </style>
 </head>
 <body>
@@ -617,7 +618,7 @@ body[data-role="guest"] .role-sup { display: none !important; }
       </div>
       <div class="foot">Status dihitung dari kolom Keterangan (lihat info di Tahap pengadaan). Tanggal ditampilkan seperti di sumber bila tidak terbaca.</div>
     </section></div>
-<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><label class="pltu-pick">PLTU <select id="pltu-sel" aria-label="Pilih PLTU"><option value="suralaya-8">PLTU Suralaya 8</option><option value="pltu2">PLTU2 (data belum dimasukkan)</option></select></label><p class="pltu-note" id="pltu-note" hidden>Data PLTU2 belum dimasukkan ke dashboard. Kirim file CSV-nya untuk menambahkannya.</p><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p></div></div>
+<div class="bm view" id="v-pasokan" data-group="pasokan"><div class="bm-body bm-flat"><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-ptab="bulanan" role="tab">Bulanan</button><button type="button" class="ptab" data-ptab="harian" role="tab">Harian</button></div><label class="pltu-pick">PLTU <select id="pltu-sel" aria-label="Pilih PLTU"><option value="suralaya-8">PLTU Suralaya 8</option><option value="indramayu">PLTU Indramayu</option><option value="sebalang">PLTU Sebalang</option><option value="tenayan-woodchip">PLTU Tenayan (Woodchip)</option><option value="tenayan-opmf">PLTU Tenayan (OPMF)</option></select></label><p class="sub" style="margin:4px 0 0">DO bulanan, realisasi harian, dan sisa per bulan maupun sisa kontrak.</p><div class="bm-body bm-flat" id="pltu-panel" hidden><div class="kpis" id="x-pltu"></div><section class="panel"><h2 id="pltu-title">PLTU</h2><p class="sub">Data dibaca langsung dari Google Sheet publik setiap dashboard dibuka.</p><div class="tablewrap"><table><thead><tr><th>Bulan</th><th>Target (kg)</th><th>Delivery order (kg)</th><th>Realisasi (kg)</th><th>%</th><th>Truk</th></tr></thead><tbody id="pltu-rows"></tbody></table></div></section></div></div></div>
 <div class="bm view" data-group="pasokan" id="v-bm-bulanan"><div class="bm-body bm-flat"><div class="kpis" id="x-bulanan"></div><section class="panel" id="bm-bulanan">
     <h2>Bulanan</h2>
     <p class="sub">Target dan realisasi per bulan, dari sheet Total.</p>
@@ -1628,6 +1629,7 @@ dash.setLink('bulanan');
   let pTab = 'bulanan';
   function applyPTab() {
     const b = document.getElementById('v-bm-bulanan'), h = document.getElementById('v-bm-harian');
+    if (window.__pltu && window.__pltu !== 'suralaya-8') { if (b) b.hidden = true; if (h) h.hidden = true; return; }
     const inPasokan = (location.hash || '').replace('#', '') === 'pasokan';
     if (b) b.hidden = inPasokan && pTab !== 'bulanan';
     if (h) h.hidden = inPasokan ? pTab !== 'harian' : true;
@@ -1774,8 +1776,49 @@ function renderExtras(F, KF) {
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const cut = (s, n) => (s || '').length > n ? s.slice(0, n - 1) + '…' : (s || '');
 
-  const pltuSel = document.getElementById('pltu-sel'), pltuNote = document.getElementById('pltu-note');
-  if (pltuSel) pltuSel.addEventListener('change', () => { if (pltuNote) pltuNote.hidden = pltuSel.value === 'suralaya-8'; });
+  const PLTU_SRC = {
+    'indramayu': { name: 'PLTU Indramayu', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTDLPI7fOh5SR0A5-naMibjXLMkpO2utBk1uFyxtbSAp4m02E2W9Zgpp7wx6rbOAQmrP1Re7UN_oHY3/pub?output=csv' },
+    'sebalang': { name: 'PLTU Sebalang', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQPci8_0_W5ZQXBS4lP18KZ0_cqa3WMemO6o4e0gzSVGcxU-McQwEJrOk8VXielBg4vKqq8u2vMsZX1/pub?output=csv' },
+    'tenayan-woodchip': { name: 'PLTU Tenayan (Woodchip)', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRH7DOnNxIbqdRw74mU93RW_oztHR8Su2fdPWxfX4qjRMx5ePFYiJXTrUOa7K2ShsfUps2rAJ4p01DQ/pub?output=csv' },
+    'tenayan-opmf': { name: 'PLTU Tenayan (OPMF)', url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRAmgDB8199P0Zw8FbSGF9pAJukWTcPF1UFD4E7P-cmVxU5VhfJeP73CJAQO3diJLora_fwCCEH0dfI/pub?output=csv' }
+  };
+  let curPltu = 'suralaya-8';
+  const pltuCache = {};
+  async function loadPltu(key) {
+    if (pltuCache[key]) return pltuCache[key];
+    const rows = await d3.csv(PLTU_SRC[key].url);
+    const cut = [];
+    for (const r of rows) { if (!(r.Month || '').trim()) { if (cut.length) break; else continue; } cut.push(r); }
+    pltuCache[key] = cut; return cut;
+  }
+  function col(r, re) { const k = Object.keys(r).find((x) => re.test(x)); return k ? r[k] : ''; }
+  async function drawPltu(key) {
+    const rows = await loadPltu(key);
+    const tgt = rows.reduce((t, r) => t + num(col(r, /target/i)), 0);
+    const doT = rows.reduce((t, r) => t + num(col(r, /delivery/i)), 0);
+    const real = rows.reduce((t, r) => t + num(col(r, /realisasi/i)), 0);
+    const truk = rows.reduce((t, r) => t + num(col(r, /truck/i)), 0);
+    const best = rows.reduce((a, b) => (num(col(b, /realisasi/i)) > num(col(a, /realisasi/i)) ? b : a), rows[0] || {});
+    document.getElementById('pltu-title').textContent = PLTU_SRC[key].name;
+    put('x-pltu',
+      kpi('Target', fmt(tgt) + ' kg', rows.length + ' bulan') +
+      kpi('Delivery order', fmt(doT) + ' kg', 'Total DO') +
+      kpi('Realisasi', fmt(real) + ' kg', 'Capaian ' + (tgt ? (real / tgt * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) : '0') + '%') +
+      kpi('Bulan tertinggi', fmt(num(col(best, /realisasi/i))) + ' kg', col(best, /month/i) || '—') +
+      kpi('Truk', fmt(truk), 'Total truk aktual'));
+    document.getElementById('pltu-rows').innerHTML = rows.map((r) =>
+      '<tr><td>' + (r.Month || '') + '</td><td class="num">' + fmt(num(col(r, /target/i))) + '</td><td class="num">' + fmt(num(col(r, /delivery/i))) + '</td><td class="num">' + fmt(num(col(r, /realisasi/i))) + '</td><td class="num">' + (col(r, /%/) || '') + '</td><td class="num">' + fmt(num(col(r, /truck/i))) + '</td></tr>').join('');
+  }
+  function applyPltu() {
+    const bulanan = document.getElementById('v-bm-bulanan'), harian = document.getElementById('v-bm-harian'), panel = document.getElementById('pltu-panel');
+    const isSur = curPltu === 'suralaya-8';
+    if (panel) panel.hidden = isSur;
+    if (!isSur) { if (bulanan) bulanan.hidden = true; if (harian) harian.hidden = true; drawPltu(curPltu).catch((e) => console.warn('PLTU gagal dimuat:', e)); }
+    else if (typeof applyPTab === 'function') applyPTab();
+    document.querySelectorAll('.ptab').forEach((t) => { t.hidden = !isSur; });
+  }
+  const pltuSel = document.getElementById('pltu-sel');
+  if (pltuSel) pltuSel.addEventListener('change', () => { curPltu = pltuSel.value; window.__pltu = curPltu; applyPltu(); window.dispatchEvent(new Event('resize')); });
   Promise.all([
     d3.csv('data/monthly.csv'), d3.csv('data/harian.csv'), d3.csv('data/pj.csv'), d3.csv('data/pengadaan.csv')
   ]).then(([monthly, harian, pj, pengadaan]) => {
